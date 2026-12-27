@@ -1,0 +1,33 @@
+{
+ "source_entries": 32834,
+ "source_unique_codes": 5042,
+ "dummy_entries_excluded": 40,
+ "dummy_codes": [
+  "TDUMMY010",
+  "TDUMMY020",
+  "TDUMMY030",
+  "TDUMMY040",
+  "TDUMMY050",
+  "TDUMMY060",
+  "TDUMMY070",
+  "TDUMMY080"
+ ],
+ "light_slots": 5874,
+ "light_unique_codes": 5034,
+ "missing_codes_vs_source_nondummy": [],
+ "rich_records": 5388,
+ "rich_files": 8,
+ "planmeta_keys": 5388,
+ "unipa_file_present": true,
+ "unipa_total_codes": 4798,
+ "unipa_joined_codes": 4696,
+ "unipa_joined_records": 4988,
+ "pdf_only_codes": 338,
+ "unipa_only_codes": 102,
+ "credits_filled_codes": 4696,
+ "numbering_filled_codes": 3966,
+ "form_filled_codes": 4677,
+ "plan_filled_codes": 4634,
+ "grading_parsed_codes": 2789,
+ "grading_unparsed_codes": 1907
+}
