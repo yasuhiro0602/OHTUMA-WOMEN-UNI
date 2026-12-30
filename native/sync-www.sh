@@ -18,6 +18,7 @@ FILES=(
   firebase-config.js
   version.json
   campus-map.jpg
+  campus-map-tama.jpg
   splash-v4.jpg
   favicon.ico
   courses-light.js

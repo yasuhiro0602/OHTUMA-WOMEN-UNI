@@ -82,12 +82,12 @@
        launchAutoHide:false、Web 解除時に hide）ため、round46 の base64
        埋め込み（約320KB）は不要になり外部参照へ戻した。Web 版の初回描画も
        preload 済み splash-v4.jpg で従来どおり。 */
-      html{background:#450c16}body{background:transparent !important}
+      html{background:#9B131A}body{background:transparent !important}
       html::before{content:"";position:fixed;inset:0;z-index:9998;background:url("splash-v4.jpg") center center/cover no-repeat;pointer-events:none}</style>
     <style id="app-splash-style">
       /* 起動スプラッシュ（第12弾）：アプリを開いたら最初に1号館イラストを
          全画面で出し、初回描画が終わったらフェードして時間割へ渡す。
-         地色は画像のエンジ（#450c16）に合わせ、余白が見えないようにする
+         地色は画像のエンジ（#9B131A）に合わせ、余白が見えないようにする
           ※ネイティブ起動画面（Splash.imageset）はこの画像と同じ構図。片方だけ変えると起動時に二重表示になる
            中央ロゴ版 splash-v4.jpg（942x2048）。ネイティブ起動画面
            （Splash.imageset の縦長画像＋LaunchScreen の scaleAspectFill）と
@@ -1815,7 +1815,7 @@
       /* ===== v16: campus map — the official map IMAGE itself + overlays =====
          Two hand-drawn vector redraws never matched the real campus, so the
          vector map is gone: the sheet now shows the university's official
-         "Zenpukuji Campus Accessibility Map" image itself (data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=,
+         campus map image itself (data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=,
          cropped from the official PDF to the map body only, its dark surround
          replaced with paper so it reads as the light version). Highlights are
          absolutely-positioned overlays: each building's footprint was measured
@@ -1823,7 +1823,7 @@
          6 / 12 sit exactly on their printed footprints). All 24 overlays were
          re-measured and composite-checked again in v34: Bldgs. 26 / 27 / 28 /
          7 / 8 / 10 / 13 / 14 had 1–2.5% overhangs or offsets and were nudged
-         onto their measured footprints; the other 16 already matched. The Zenpukujizaka Building
+         onto their measured footprints; the other 16 already matched. One building
          is OUTSIDE the official map's area (Bldg.28 printed on the map is a
          different building), so "紀-xxx" rooms pulse a direction marker at the
          image's east edge instead, with a note under the map. 拡大表示 opens a
@@ -1885,9 +1885,9 @@
          OTSUMA has a single campus (千代田). The Mejiro pane was removed in the OTSUMA build.
          The map tab is hidden; the campus-map image is a placeholder (data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=, cropped from the
          official PDF on the admissions site to the map illustration only),
-         same policy as Zenpukuji: no redraw. Its overlays
+         same policy: no redraw. Its overlays
          were measured in % on that exact cropped image and composite-
-         checked. Current courses are all Zenpukuji rooms, so Mejiro is
+         checked. Current courses are all main-campus rooms, so Mejiro is
          browse-only for now; the building chips pulse a building so the
          mechanism is ready for nursing courses. The hero edit button sits
          in the empty right space of the course-detail hero and opens
@@ -3407,13 +3407,13 @@ html[data-appearance="dark"] .task-expired-toggle{ color:#f2a3ae; }
 
 <style id="twcu-map-markers">
       /* OTSUMA: マーカー（.map-hl）は選択時のハイライト専用。通常時は透明にし、常時表示の赤丸は2026-12-19の指示で廃止。 */
-      #tabmap-stage .map-hl, #map-stage .map-hl{ width:22px; height:22px; border-radius:50%; background:var(--claret); color:#fff; font-size:11px; font-weight:800; line-height:22px; text-align:center; transform:translate(-50%,-50%); opacity:0; cursor:pointer; border:1.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); padding:0; }
+      #tabmap-stage .map-hl, #map-stage .map-hl, #tabmap-stage-mejiro .map-hl, #map-stage-mejiro .map-hl{ width:22px; height:22px; border-radius:50%; background:var(--claret); color:#fff; font-size:11px; font-weight:800; line-height:22px; text-align:center; transform:translate(-50%,-50%); opacity:0; cursor:pointer; border:1.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); padding:0; }
       /* 他大学版と同じ：タップしたマーカーは hlPulse／hlRing で脈動する
          （animation:none の上書きは2026-12-13に除去）。::after の丸みだけ
          丸マーカーに合わせて残す。 */
-      #tabmap-stage .map-hl.hit::after, #map-stage .map-hl.hit::after{ border-radius:50%; }
-      #tabmap-stage .map-hl.hit, #map-stage .map-hl.hit{ background:#2563eb; opacity:1; }
-      #tabmap-stage .map-hl.today, #map-stage .map-hl.today{ background:rgba(37,99,235,.85); }
+      #tabmap-stage .map-hl.hit::after, #map-stage .map-hl.hit::after, #tabmap-stage-mejiro .map-hl.hit::after, #map-stage-mejiro .map-hl.hit::after{ border-radius:50%; }
+      #tabmap-stage .map-hl.hit, #map-stage .map-hl.hit, #tabmap-stage-mejiro .map-hl.hit, #map-stage-mejiro .map-hl.hit{ background:#2563eb; opacity:1; }
+      #tabmap-stage .map-hl.today, #map-stage .map-hl.today, #tabmap-stage-mejiro .map-hl.today, #map-stage-mejiro .map-hl.today{ background:rgba(37,99,235,.85); }
     </style>
 <style id="set-links-style">
 .sys-memo{ font-size:12.5px; color:var(--app-ink); opacity:.82; line-height:1.55; }
@@ -5258,7 +5258,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
                 if (nm && c.name.indexOf(nm)===-1) return false;
                 if (tc && c.teacher.indexOf(tc)===-1) return false;
               } else {
-                if (fFac && (c.fac||'').indexOf(fFac)!==0) return false;
+                if (fFac && (c.fac||'').indexOf(fFac)!==0 && (c.cat||'').indexOf(fFac)!==0) return false;
               }
               var lvOn=Object.keys(fLevels).length>0;
               if (lvOn && !fLevels[levelOf(r05(avg(c,1)))]) return false;
@@ -5301,10 +5301,10 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             function allFacs(){
               var out=[], seen={};
               var src=Object.keys(lightMap()).length ? Object.values(lightMap()) : COURSES;
-              src.forEach(function(c){ var f=(c.fac||'').trim(); if (f && !seen[f]){ seen[f]=1; out.push(f); } });
+              src.forEach(function(c){ var f=(c.cat||'').trim(); if (f && !seen[f]){ seen[f]=1; out.push(f); } });
               return out;
             }
-            var FACULTIES=["人文学科 共通", "人文学科 哲学専攻", "人文学科 日本文学専攻", "人文学科 日本文学文化専攻", "人文学科 歴史文化専攻", "人文学科 英語圏文化専攻", "国際社会学科", "国際社会学科 コミュニティ構想専攻", "国際社会学科 共通", "国際社会学科 国際関係専攻", "国際社会学科 経済学専攻", "経済経営学科", "心理学科", "社会コミュニケーション学科", "情報数理科学科", "人間科学研究科 人間文化科学専攻", "人間科学研究科 人間社会科学専攻", "理学研究科 数学専攻", "博士後期課程 数理科学専攻", "国際英語学科 国際英語専攻", "心理・コミュニケーション学科 コミュニケーション専攻", "心理・コミュニケーション学科 共通", "心理・コミュニケーション学科 心理学専攻", "数理科学科 共通", "数理科学科 情報理学専攻", "数理科学科 数学専攻"];
+            var FACULTIES=["家政学部", "文学部", "社会情報学部", "比較文化学部", "データサイエンス学部", "人間共生学部", "人間関係学部", "短期大学部", "大学院"];
             function buildFacChips(){
               var row=document.getElementById('rev-fac-row');
               row.innerHTML=FACULTIES.map(function(f){ return '<button type="button" class="rev-lv-chip'+(fFaculty===f?' on':'')+'" data-fac="'+f+'">'+f+'</button>'; }).join('');
@@ -5515,7 +5515,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
                 if (loadedCodes[code]) return false;
                 if (fName && (L.title||'').indexOf(fName)<0) return false;
                 if (fTeacher && (L.teacher||'').indexOf(fTeacher)<0) return false;
-                if (fFac && (L.fac||'').indexOf(fFac)!==0) return false;
+                if (fFac && (L.fac||'').indexOf(fFac)!==0 && (L.cat||'').indexOf(fFac)!==0) return false;
                 loadedCodes[code]=1; n++;
                 try { window.__fbLoadReviews(code, L.teacher); } catch(e){}
                 return false;
@@ -5569,15 +5569,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               </div>
               <p class="trem-note" id="trem-note"></p>
             </div>
-            <div class="trem-card" id="ical-fallback-card">
-              <p style="font-size:13.5px;line-height:1.7;margin:4px 0 8px">大妻女子大学はカレンダーURL（iCal）の発行がないため、課題の自動取込はできません。締切は manaba で確認して、このタブに手入力してください（手入力した課題は締切リマインドの対象になります）。</p>
-              <p style="display:flex;flex-direction:column;gap:8px;margin:0">
-                <a class="task-item sys-link" href="https://otsuma.manaba.jp/" target="_blank" rel="noopener"><span><b>manabaで課題・締切を確認する</b></span></a>
-                <a class="task-item sys-link" href="https://unipa.otsuma.ac.jp" target="_blank" rel="noopener"><span><b>UNIPAを開く</b>（ログイン後トップ→スケジュールで授業予定・行事を確認）</span></a>
-              </p>
-              <p style="font-size:12px;color:var(--app-sub);line-height:1.7;margin:8px 0 4px">手順：① manaba で課題の締切を確認 → ② 右上の＋からこのタブに手入力 → ③ 必要なら上の「締切リマインド」をONにする</p>
-            </div>
-            <div id="task-list"></div>
+                        <div id="task-list"></div>
             <button type="button" class="task-done-toggle" id="task-history-open">課題の履歴</button>
             
           </div>
@@ -5602,12 +5594,12 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
 
           <!-- ============ マップ ============ -->
           <div class="screen view" id="view-map">
-            <div class="appbar"><button class="abar-btn btn-menu" type="button" aria-label="メニューを開く" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><div class="sem-pill map-pill"><span class="map-pill-title">マップ</span><span class="map-pill-seg" role="group" aria-label="キャンパス切替"><button type="button" id="tabmap-campus-yotsuya" class="on" aria-pressed="true">千代田</button></span></div></div>
+            <div class="appbar"><button class="abar-btn btn-menu" type="button" aria-label="メニューを開く" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><div class="sem-pill map-pill"><span class="map-pill-title">マップ</span><span class="map-pill-seg" role="group" aria-label="キャンパス切替"><button type="button" id="tabmap-campus-yotsuya" class="on" aria-pressed="true">千代田</button><button type="button" id="tabmap-campus-mejiro" aria-pressed="false">多摩</button></span></div></div>
             <p class="src-note" style="margin:6px 2px">キャンパスマップ（出典：大妻女子大学公式キャンパスマップ）</p>
             <div class="tabmap-room-box">
               <label class="tabmap-room-label" for="tabmap-room-q">設備名で探す<small>1文字入力で候補が出ます</small></label>
               <div class="tabmap-room-row">
-                <input type="search" id="tabmap-room-q" placeholder="例：図書館、食堂、保健室、チャペル" aria-label="設備名で検索" autocomplete="off" enterkeyhint="search" />
+                <input type="search" id="tabmap-room-q" placeholder="例：図書館、健康センター、キャリア教育センター" aria-label="設備名で検索" autocomplete="off" enterkeyhint="search" />
                 <button type="button" id="tabmap-room-go" aria-label="探す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></svg></button>
               </div>
               <div class="tabmap-room-cands" id="tabmap-room-cands" role="listbox" aria-label="教室・設備の候補"></div>
@@ -5621,32 +5613,20 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <div class="map-frame" id="tabmap-frame-y">
                 <div class="map-stage" id="tabmap-stage">
                   <img src="campus-map.jpg" alt="大妻女子大学 千代田キャンパス 公式キャンパスマップのイラスト。マーカーをタップすると建物名が表示されます">
-                  <div class="map-hl" data-bldg="A" style="left:67.5%;top:46.3%"></div>
-                  <div class="map-hl" data-bldg="B" style="left:62.6%;top:58.3%"></div>
-                  <div class="map-hl" data-bldg="C" style="left:63.7%;top:78.0%"></div>
-                  <div class="map-hl" data-bldg="D" style="left:59.0%;top:81.8%"></div>
-                  <div class="map-hl" data-bldg="E" style="left:54.6%;top:73.1%"></div>
-                  <div class="map-hl" data-bldg="F" style="left:47.1%;top:62.7%"></div>
-                  <div class="map-hl" data-bldg="G" style="left:43.9%;top:54.6%"></div>
-                  <div class="map-hl" data-bldg="H" style="left:45.3%;top:42.9%"></div>
-                  <div class="map-hl" data-bldg="I" style="left:37.9%;top:37.3%"></div>
-                  <div class="map-hl" data-bldg="J" style="left:28.0%;top:40.4%"></div>
-                  <div class="map-hl" data-bldg="K" style="left:32.1%;top:31.1%"></div>
-                  <div class="map-hl" data-bldg="L" style="left:8.8%;top:29.0%"></div>
-                  <div class="map-hl" data-bldg="M" style="left:11.2%;top:23.9%"></div>
-                  <div class="map-hl" data-bldg="N" style="left:22.6%;top:19.7%"></div>
-                  <div class="map-hl" data-bldg="O" style="left:34.5%;top:18.9%"></div>
-                  <div class="map-hl" data-bldg="P" style="left:35.2%;top:10.1%"></div>
-                  <div class="map-hl" data-bldg="Q" style="left:54.3%;top:14.5%"></div>
-                  <div class="map-hl" data-bldg="R" style="left:46.5%;top:21.7%"></div>
-                  <div class="map-hl" data-bldg="S" style="left:53.7%;top:27.3%"></div>
-                  <div class="map-hl" data-bldg="T" style="left:59.1%;top:27.9%"></div>
-                  <div class="map-hl" data-bldg="U" style="left:68.7%;top:22.0%"></div>
-                  <div class="map-hl" data-bldg="V" style="left:75.9%;top:26.6%"></div>
-                  <div class="map-hl" data-bldg="W" style="left:78.7%;top:36.4%"></div>
-                  <div class="map-hl" data-bldg="X" style="left:81.4%;top:43.8%"></div>
-                  <div class="map-hl" data-bldg="Y" style="left:82.1%;top:54.3%"></div>
-                  <div class="map-hl" data-bldg="Z" style="left:86.3%;top:76.4%"></div>
+                  <div class="map-hl" data-bldg="A" style="left:34.5%;top:34.5%"></div>
+                  <div class="map-hl" data-bldg="B" style="left:36.0%;top:41.0%"></div>
+                  <div class="map-hl" data-bldg="C" style="left:24.0%;top:44.0%"></div>
+                  <div class="map-hl" data-bldg="D" style="left:31.0%;top:54.5%"></div>
+                  <div class="map-hl" data-bldg="E" style="left:78.0%;top:21.0%"></div>
+                  <div class="map-hl" data-bldg="F" style="left:64.5%;top:33.5%"></div>
+                  <div class="map-hl" data-bldg="G" style="left:69.5%;top:50.0%"></div>
+                  <div class="map-hl" data-bldg="H" style="left:76.0%;top:10.5%"></div>
+                  <div class="map-hl" data-bldg="J" style="left:61.0%;top:61.5%"></div>
+                  <div class="map-hl" data-bldg="K" style="left:90.5%;top:65.0%"></div>
+                  <div class="map-hl" data-bldg="lib" style="left:11.0%;top:84.0%"></div>
+                  <div class="map-hl" data-bldg="kodo" style="left:35.5%;top:57.0%"></div>
+                  <div class="map-hl" data-bldg="kotaka" style="left:15.5%;top:65.5%"></div>
+                  <div class="map-hl" data-bldg="hiroba" style="left:79.0%;top:43.5%"></div>
                 </div>
                 <button type="button" class="map-zoom-btn" id="tabmap-zoom-open">⤢ 拡大表示</button>
               </div>
@@ -5664,6 +5644,47 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               </div>
               
               
+            </div>
+            <div id="tabmap-pane-mejiro" hidden>
+              <div class="map-note" aria-live="polite">
+                <div class="mn-name">多摩キャンパス</div>
+                <div class="mn-sub" id="tabmap-mejiro-status">建物をタップすると、その建物に枠が表示されます。</div>
+              </div>
+              <div class="map-frame">
+                <div class="map-stage" id="tabmap-stage-mejiro">
+                  <img src="campus-map-tama.jpg" alt="大妻女子大学 多摩キャンパス 公式キャンパスマップのイラスト。マーカーをタップすると建物名が表示されます">
+                  <div class="map-hl" data-mbldg="t1" style="left:30.0%;top:72.0%"></div>
+                  <div class="map-hl" data-mbldg="t2" style="left:16.0%;top:54.0%"></div>
+                  <div class="map-hl" data-mbldg="t4" style="left:27.0%;top:41.5%"></div>
+                  <div class="map-hl" data-mbldg="t5" style="left:35.5%;top:37.0%"></div>
+                  <div class="map-hl" data-mbldg="t6" style="left:56.0%;top:18.5%"></div>
+                  <div class="map-hl" data-mbldg="t7" style="left:42.0%;top:18.0%"></div>
+                  <div class="map-hl" data-mbldg="tstairs" style="left:17.0%;top:79.0%"></div>
+                  <div class="map-hl" data-mbldg="tdori" style="left:30.0%;top:55.0%"></div>
+                  <div class="map-hl" data-mbldg="tkyugi" style="left:60.0%;top:45.0%"></div>
+                  <div class="map-hl" data-mbldg="ttennis" style="left:72.0%;top:30.0%"></div>
+                  <div class="map-hl" data-mbldg="tground" style="left:81.0%;top:21.0%"></div>
+                  <div class="map-hl" data-mbldg="thiroba" style="left:44.0%;top:54.0%"></div>
+                </div>
+                <button type="button" class="map-zoom-btn" id="tabmap-zoom-open-mejiro">⤢ 拡大表示</button>
+              </div>
+              <div class="finder-card">
+                <p class="tt-title" style="margin:2px 0 8px">建物から探す</p>
+                <div class="map-others" id="tabmap-mejiro-bldgs">
+                  <button type="button" data-tmbldg-btn="t1">1号館</button>
+                  <button type="button" data-tmbldg-btn="t2">2号館</button>
+                  <button type="button" data-tmbldg-btn="t4">4号館（図書館棟）</button>
+                  <button type="button" data-tmbldg-btn="t5">5号館（体育館棟）</button>
+                  <button type="button" data-tmbldg-btn="t6">6号館</button>
+                  <button type="button" data-tmbldg-btn="t7">7号館</button>
+                  <button type="button" data-tmbldg-btn="tstairs">大階段</button>
+                  <button type="button" data-tmbldg-btn="tdori">学園通り</button>
+                  <button type="button" data-tmbldg-btn="tkyugi">球技場</button>
+                  <button type="button" data-tmbldg-btn="ttennis">テニスコート</button>
+                  <button type="button" data-tmbldg-btn="tground">全学共用運動場</button>
+                  <button type="button" data-tmbldg-btn="thiroba">たまっこ広場</button>
+                </div>
+              </div>
             </div>
             
             <div class="map-full" id="tabmap-full" role="dialog" aria-modal="true" aria-label="キャンパスマップ拡大表示">
@@ -5910,7 +5931,9 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             </div>
 <div class="acard">
               <h3>図書館・施設</h3>
-              <a class="task-item sys-link" href="https://library.otsuma.ac.jp/" target="_blank" rel="noopener"><span><b>大妻女子大学図書館</b> ― 図書館の案内</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.sjc.otsuma.ac.jp/lib/" target="_blank" rel="noopener"><span><b>大妻女子大学図書館</b> ― 図書館の案内</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.gakuseisoudan.otsuma.ac.jp/" target="_blank" rel="noopener"><span><b>学生相談センター</b> ― 相談窓口の案内</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>学生生活ガイド2026</b> ― 公式の学生生活案内（PDF）</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
             </div>
 
             </div>
@@ -5941,22 +5964,25 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               </div>
               <div class="acard">
               <h3>窓口一覧</h3>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/students/guideline.html" target="_blank" rel="noopener"><span><b>学務課</b> ― 2号館1階・月～金 9:00～11:25、12:25～17:00・03-5382-6279</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/contact/" target="_blank" rel="noopener"><span><b>学生生活課</b> ― 2号館1階・月～金 9:00～11:25、12:25～17:00・03-5382-6920</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/campuslife/international-center.html" target="_blank" rel="noopener"><span><b>国際交流センター</b> ― 2号館1階・月～金 9:00～11:25、12:25～17:00・03-5382-6460</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/career/index.html" target="_blank" rel="noopener"><span><b>キャリア・センター</b> ― 2号館2階・月～金 9:00～11:25、12:25～17:00・03-5382-6275</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/campuslife/support/healthcare.html" target="_blank" rel="noopener"><span><b>保健室</b> ― 本館1階・月～金 9:00～18:05・03-5382-6287</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/campuslife/support/consultation.html" target="_blank" rel="noopener"><span><b>学生相談室</b> ― 18号館1階・月～金 10:00～17:00・03-5382-6389</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/campuslife/support/special-needs.html" target="_blank" rel="noopener"><span><b>障がい学生支援（学生生活課）</b> ― 2号館1階・月～金 9:00～17:00（11:25～12:25を除く）・予約優先</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/campuslife/safety/harassment-advice.html" target="_blank" rel="noopener"><span><b>ハラスメント相談室</b> ― ライシャワー館・第2火曜・第4金曜 10:30～14:30・予約はメール</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/contact/" target="_blank" rel="noopener"><span><b>総合案内（総務課）</b> ― 1号館2階・平日 9:00～11:25、12:25～17:00・03-5382-6340</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/contact/" target="_blank" rel="noopener"><span><b>キリスト教センター</b> ― 14号館（安井記念館）1階・月～金 9:00～10:35、10:50～11:25、12:25～17:00・03-5382-6291</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/contact/" target="_blank" rel="noopener"><span><b>情報処理センター</b> ― 4号館1階・月～金 9:00～11:25、12:25～17:00・03-5382-6402</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
-              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/contact/" target="_blank" rel="noopener"><span><b>エンパワーメント・センター</b> ― 4号館2階・月～金 9:00～17:00・03-5382-6832</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <p style="font-weight:800;font-size:13px;margin:14px 0 2px">千代田キャンパス</p>
+              <a class="task-item sys-link" href="https://unipa.otsuma.ac.jp/" target="_blank" rel="noopener"><span><b>教育支援センター（教育支援グループ）</b> ― 千代田キャンパス・平日 8:30～16:40、土 8:30～13:10・03-5275-6061</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>資格支援・学事グループ</b> ― 千代田キャンパス・平日 8:30～16:40、土 8:30～13:10・03-5275-6319</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>学生支援センター 学生支援グループ</b> ― 本館E棟1階・平日 8:30～16:40、土 8:30～13:10・03-5275-6071</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>就職支援センター 就職・キャリア支援グループ</b> ― 本館E棟1階・平日 8:30～16:40、土 8:30～13:10・03-5275-6081</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>学生支援センター 国際交流支援グループ</b> ― 本館E棟2階・平日 8:30～16:40、土 8:30～13:10・03-5275-6310</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>健康センター</b> ― 大学校舎C棟1階・平日 8:30～18:00、土 8:30～17:30・03-5275-6078</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.gakuseisoudan.otsuma.ac.jp/" target="_blank" rel="noopener"><span><b>学生相談センター</b> ― 大学校舎C棟1階・平日 10:00～17:00・03-5275-6173</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.sjc.otsuma.ac.jp/lib/" target="_blank" rel="noopener"><span><b>図書館</b> ― 図書館棟・平日 8:45～21:00、土 9:00～17:00・03-5275-6013</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <p style="font-weight:800;font-size:13px;margin:14px 0 2px">多摩キャンパス</p>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>教育支援・学事グループ</b> ― 4号館1階・平日 8:50～17:00、土 8:50～13:30</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>学生・就職支援グループ</b> ― 4号館1階・平日 8:50～17:00、土 8:50～13:30・042-372-9989</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>健康センター</b> ― 2号館1階・平日 8:50～17:50、土 8:50～14:50・042-339-0275</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.gakuseisoudan.otsuma.ac.jp/" target="_blank" rel="noopener"><span><b>学生相談センター</b> ― 2号館1階・平日 10:00～17:00・042-372-9979</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+              <a class="task-item sys-link" href="https://www.sjc.otsuma.ac.jp/lib/" target="_blank" rel="noopener"><span><b>図書館</b> ― 4号館3階・平日 9:00～19:00、土 9:00～17:00</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
             </div><div class="acard">
                 <h3>情報について</h3>
-                <p>掲載情報は大妻女子大学公式サイト（2026年12月13日確認）に基づきます。受付時間は授業期間中のものです。学生相談室の開室時間は公式内で表記が食い違うため（相談室ページ10:00〜17:00／お問い合わせ表9:30〜17:00）、相談室ページの表記を載せています。最新の情報は公式サイトでご確認ください。</p>
-                <a class="task-item sys-link" href="https://www.otsuma.ac.jp/main/contact/" target="_blank" rel="noopener"><span><b>事務局の連絡先一覧</b> ― 公式サイトのお問い合わせ</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
+                <p>掲載情報は大妻女子大学公式「学生生活ガイド2026」に基づきます。受付時間は授業期間中のものです。最新の情報は公式サイトでご確認ください。</p>
+                <a class="task-item sys-link" href="https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf" target="_blank" rel="noopener"><span><b>学生生活ガイド2026</b> ― 公式の学生生活案内（PDF）</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
                 <a class="task-item sys-link" href="https://www.otsuma.ac.jp/" target="_blank" rel="noopener"><span><b>大妻女子大学 公式サイト</b> ― 大学公式サイト</span><span class="sys-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H10"/></svg></span></a>
               </div>
             </div>
@@ -6177,6 +6203,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             <div class="screen">
               <div class="map-campus-toggle" role="group" aria-label="キャンパス切替">
                 <button type="button" id="map-campus-yotsuya" class="on" aria-pressed="true">千代田</button>
+                <button type="button" id="map-campus-mejiro" aria-pressed="false">多摩</button>
               </div>
               <div id="map-pane-yotsuya">
               <div class="map-target">
@@ -6186,32 +6213,20 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <div class="map-frame">
                 <div class="map-stage" id="map-stage">
                   <img src="campus-map.jpg" alt="大妻女子大学 千代田キャンパス 公式キャンパスマップのイラスト">
-                  <div class="map-hl" data-bldg="A" style="left:67.5%;top:46.3%"></div>
-                  <div class="map-hl" data-bldg="B" style="left:62.6%;top:58.3%"></div>
-                  <div class="map-hl" data-bldg="C" style="left:63.7%;top:78.0%"></div>
-                  <div class="map-hl" data-bldg="D" style="left:59.0%;top:81.8%"></div>
-                  <div class="map-hl" data-bldg="E" style="left:54.6%;top:73.1%"></div>
-                  <div class="map-hl" data-bldg="F" style="left:47.1%;top:62.7%"></div>
-                  <div class="map-hl" data-bldg="G" style="left:43.9%;top:54.6%"></div>
-                  <div class="map-hl" data-bldg="H" style="left:45.3%;top:42.9%"></div>
-                  <div class="map-hl" data-bldg="I" style="left:37.9%;top:37.3%"></div>
-                  <div class="map-hl" data-bldg="J" style="left:28.0%;top:40.4%"></div>
-                  <div class="map-hl" data-bldg="K" style="left:32.1%;top:31.1%"></div>
-                  <div class="map-hl" data-bldg="L" style="left:8.8%;top:29.0%"></div>
-                  <div class="map-hl" data-bldg="M" style="left:11.2%;top:23.9%"></div>
-                  <div class="map-hl" data-bldg="N" style="left:22.6%;top:19.7%"></div>
-                  <div class="map-hl" data-bldg="O" style="left:34.5%;top:18.9%"></div>
-                  <div class="map-hl" data-bldg="P" style="left:35.2%;top:10.1%"></div>
-                  <div class="map-hl" data-bldg="Q" style="left:54.3%;top:14.5%"></div>
-                  <div class="map-hl" data-bldg="R" style="left:46.5%;top:21.7%"></div>
-                  <div class="map-hl" data-bldg="S" style="left:53.7%;top:27.3%"></div>
-                  <div class="map-hl" data-bldg="T" style="left:59.1%;top:27.9%"></div>
-                  <div class="map-hl" data-bldg="U" style="left:68.7%;top:22.0%"></div>
-                  <div class="map-hl" data-bldg="V" style="left:75.9%;top:26.6%"></div>
-                  <div class="map-hl" data-bldg="W" style="left:78.7%;top:36.4%"></div>
-                  <div class="map-hl" data-bldg="X" style="left:81.4%;top:43.8%"></div>
-                  <div class="map-hl" data-bldg="Y" style="left:82.1%;top:54.3%"></div>
-                  <div class="map-hl" data-bldg="Z" style="left:86.3%;top:76.4%"></div>
+                  <div class="map-hl" data-bldg="A" style="left:34.5%;top:34.5%"></div>
+                  <div class="map-hl" data-bldg="B" style="left:36.0%;top:41.0%"></div>
+                  <div class="map-hl" data-bldg="C" style="left:24.0%;top:44.0%"></div>
+                  <div class="map-hl" data-bldg="D" style="left:31.0%;top:54.5%"></div>
+                  <div class="map-hl" data-bldg="E" style="left:78.0%;top:21.0%"></div>
+                  <div class="map-hl" data-bldg="F" style="left:64.5%;top:33.5%"></div>
+                  <div class="map-hl" data-bldg="G" style="left:69.5%;top:50.0%"></div>
+                  <div class="map-hl" data-bldg="H" style="left:76.0%;top:10.5%"></div>
+                  <div class="map-hl" data-bldg="J" style="left:61.0%;top:61.5%"></div>
+                  <div class="map-hl" data-bldg="K" style="left:90.5%;top:65.0%"></div>
+                  <div class="map-hl" data-bldg="lib" style="left:11.0%;top:84.0%"></div>
+                  <div class="map-hl" data-bldg="kodo" style="left:35.5%;top:57.0%"></div>
+                  <div class="map-hl" data-bldg="kotaka" style="left:15.5%;top:65.5%"></div>
+                  <div class="map-hl" data-bldg="hiroba" style="left:79.0%;top:43.5%"></div>
                 </div>
                 <button type="button" class="map-zoom-btn" id="map-zoom-open">⤢ 拡大表示</button>
               </div>
@@ -6224,6 +6239,44 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               
               </div>
               
+              <div id="map-pane-mejiro" hidden>
+              <div class="map-target">
+                <div class="mt-room">多摩キャンパス</div>
+                <div class="mt-sub" id="map-mejiro-status">建物をタップすると、その建物に枠が表示されます。</div>
+              </div>
+              <div class="map-frame">
+                <div class="map-stage" id="map-stage-mejiro">
+                  <img src="campus-map-tama.jpg" alt="大妻女子大学 多摩キャンパス 公式キャンパスマップのイラスト">
+                  <div class="map-hl" data-mbldg="t1" style="left:30.0%;top:72.0%"></div>
+                  <div class="map-hl" data-mbldg="t2" style="left:16.0%;top:54.0%"></div>
+                  <div class="map-hl" data-mbldg="t4" style="left:27.0%;top:41.5%"></div>
+                  <div class="map-hl" data-mbldg="t5" style="left:35.5%;top:37.0%"></div>
+                  <div class="map-hl" data-mbldg="t6" style="left:56.0%;top:18.5%"></div>
+                  <div class="map-hl" data-mbldg="t7" style="left:42.0%;top:18.0%"></div>
+                  <div class="map-hl" data-mbldg="tstairs" style="left:17.0%;top:79.0%"></div>
+                  <div class="map-hl" data-mbldg="tdori" style="left:30.0%;top:55.0%"></div>
+                  <div class="map-hl" data-mbldg="tkyugi" style="left:60.0%;top:45.0%"></div>
+                  <div class="map-hl" data-mbldg="ttennis" style="left:72.0%;top:30.0%"></div>
+                  <div class="map-hl" data-mbldg="tground" style="left:81.0%;top:21.0%"></div>
+                  <div class="map-hl" data-mbldg="thiroba" style="left:44.0%;top:54.0%"></div>
+                </div>
+                <button type="button" class="map-zoom-btn" id="map-zoom-open-mejiro">⤢ 拡大表示</button>
+              </div>
+              <div class="map-others" id="map-mejiro-bldgs">
+                <button type="button" data-mbldg-btn="t1">1号館</button>
+                <button type="button" data-mbldg-btn="t2">2号館</button>
+                <button type="button" data-mbldg-btn="t4">4号館（図書館棟）</button>
+                <button type="button" data-mbldg-btn="t5">5号館（体育館棟）</button>
+                <button type="button" data-mbldg-btn="t6">6号館</button>
+                <button type="button" data-mbldg-btn="t7">7号館</button>
+                <button type="button" data-mbldg-btn="tstairs">大階段</button>
+                <button type="button" data-mbldg-btn="tdori">学園通り</button>
+                <button type="button" data-mbldg-btn="tkyugi">球技場</button>
+                <button type="button" data-mbldg-btn="ttennis">テニスコート</button>
+                <button type="button" data-mbldg-btn="tground">全学共用運動場</button>
+                <button type="button" data-mbldg-btn="thiroba">たまっこ広場</button>
+              </div>
+              </div>
             </div>
             <div class="map-full" id="map-full" role="dialog" aria-modal="true" aria-label="キャンパスマップ拡大表示">
               <div class="map-full-head">
@@ -7103,8 +7156,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <button type="button" class="fb-logout-btn" id="btn-logout">ログアウト</button>
               <button type="button" class="fb-delete-btn" id="btn-acct-delete">アカウントを削除</button>
             </div>
-            <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">本アプリは、時間割・出欠・課題の管理と科目情報の閲覧ができます。履修登録など正式な手続きは大学の公式システムで行ってください。</p>
-            <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
+                        <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
             <div id="web-build-stamp" style="text-align:center;padding:0 0 16px;font-size:11px;color:#b9b9c2">Web master31-d8613d74fa</div>
             
           </div>
@@ -7192,9 +7244,8 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
         <h2>未確認・要注記のまま残したもの</h2>
         <ul class="openq">
           <li><b>9限の科目</b>：時間割PDFに9限表記の科目が少数あります（公式PDF末尾のテンプレート行の可能性が調査で指摘済み）。データには残していますが、時限表（8時限）には時刻が無いためグリッドには出しません。要確認事項です。</li>
-          <li><b>卒業要件</b>：2025年度以降入学者は124単位（全学共通30・自学科60〈情報数理科学科68〉・他学科10・自由選択24〈情報数理科学科16〉、公式内訳）。知のかけはし科目8単位と他学科／自由選択の区分は科目データで判定できないため、その旨を表示して合算しています。2024年度以前入学者の要件と大学院の修了要件は未確認です。</li>
-          <li><b>2026年度学年暦</b>：公式学年暦（現代教養学部版）をカレンダーと週表示に反映しています。大学院は日程が一部異なります。</li>
-          <li><b>キャンパスの緯度経度</b>：千代田（35.6925, 139.7420）・多摩（35.6155, 139.4085）は公式所在地からの概略値で、推測を含みます。公式確認はまだです。</li>
+                    <li><b>2026年度学年暦</b>：大妻女子大学公式サイトの学事予定表をカレンダーと週表示に反映しています。学事予定表に記載の無い個別の休講日は反映していません。大学院は日程が一部異なる場合があります。</li>
+          <li><b>キャンパスの緯度経度</b>：千代田（35.6919, 139.7433）・多摩（35.6127, 139.4078）。公式所在地（千代田区三番町12／多摩市唐木田2-7-1）をジオコーディングし、キャンパスの実際の広がりに合わせて中心と判定半径（千代田350m／多摩400m）を設定しました（2026-12-29確認）。</li>
           <li><b>相談窓口</b>：公式情報で掲載しています（学生相談室の開室時間は公式内で表記が食い違うため、相談室ページの表記を載せています）。最新情報は公式サイトで確認してください。</li>
           <li><b>マップタブ</b>：タブバーとドロワーに出しています。建物マーカーは公式キャンパスマップ画像上の位置で、建物ごとの緯度経度は公式公開がないため未確認です。</li>
           <li><b>アイコン・スプラッシュ</b>：暫定版です。最終デザインはEito判断待ちです。</li>
@@ -7213,7 +7264,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
       </section>
 
 
-    <script>window.__ONDEMAND = {"4DS205":"spring","4DS402A":"spring","4DS601":"autumn","4DS602":"autumn","4DS603":"spring","4DS604":"spring","4DS605":"autumn","4DS606":"spring","4DS607":"spring","4DS608":"spring","4FF20501":"spring","4FF20502":"spring","4FF20503":"spring","4FF20504":"spring","4FF20505":"spring","4FF20506":"spring","4FF20507":"spring","4FF20508":"spring","4FF20509":"spring","4FF20510":"spring","4FF21501":"autumn","4FF21502":"autumn","4FF21503":"autumn","4FF21504":"autumn","4FF21505":"autumn","4FF21506":"autumn","4FF21507":"autumn","4FF21508":"autumn","4FF21509":"autumn","4FF21510":"autumn","4FF352A":"spring","4HS001":"spring","4HS004":"spring","4HS006":"autumn","4HS007":"spring","4HS008":"autumn","4HS023":"autumn","4HS024":"autumn","4NS001":"autumn","4NS004":"spring","4NS008":"spring","4WP001":"autumn","4WP40101":"spring","4WP40102":"spring","4WP40103":"spring","4WP40104":"spring","4WP40106":"spring","4WP40108":"spring","4WP40110":"spring","4WP40112":"spring","4WP40113":"autumn","4WP40114":"autumn","4WP40115":"autumn","4WP40116":"autumn","4WP40118":"autumn","4WP40120":"autumn","4WP40122":"autumn","4WP40124":"autumn","4WP412":"spring","4WP414":"autumn","4WP416":"autumn","4WP418":"autumn","4WP424":"spring","510001A":"autumn","510001B":"autumn","510001C":"autumn","510201B1":"spring","510201B2":"spring","510201C1":"spring","510201C2":"spring","510201C3":"spring","511008":"spring","511101":"spring","514102":"autumn","514212":"spring","514213":"autumn","512001":"spring","512003":"autumn","512006":"spring","512007":"autumn","512010":"spring","512011":"autumn","512012":"spring","512109":"spring","512116":"spring","512202":"autumn","512217":"autumn","512218":"spring","512219":"autumn","512220":"spring","513006":"spring","513007":"autumn","513010":"spring","513011":"autumn","513012":"spring","513014":"spring","513015":"autumn","513106":"spring","513108":"autumn","513110":"spring","513202":"autumn","513206":"autumn","513210":"autumn","521205":"spring","521206":"spring","521214":"spring","521216":"spring","521231":"spring","521503A":"spring","521503B":"spring","521503F":"spring","521503G":"spring","521504A":"autumn","521504B":"autumn","521504F":"autumn","531008":"spring","531103":"spring","531106":"spring","531107":"autumn","531114":"spring","531202":"autumn","531205":"spring","531210":"autumn","531223":"autumn","531230":"spring","531254":"autumn","531260":"autumn","531301B":"spring","531301D":"spring","531302B":"autumn","531302D":"autumn","531303G":"spring","531303H":"spring","531304G":"autumn","531304H":"autumn","541106":"spring","541201":"autumn","541203":"spring","541211":"spring","541212":"autumn","541301D":"spring","541301E":"spring","541302B":"spring","541302C":"spring","541303A":"autumn","541303C":"autumn","541303F":"autumn","541501A":"spring","541501B":"spring","551001":"spring","551104":"autumn","551106":"spring","551201":"spring","551203":"spring","551207":"spring","551208":"autumn","551224":"spring","551227":"autumn","551230":"spring","551231":"autumn","551241":"spring","551247":"autumn","551255":"spring","551258":"spring","551302B":"spring","551302C":"spring","551302G":"spring","551309":"spring","551312":"autumn","461008":"autumn","461203":"autumn","461215":"autumn","MB375":"spring","MB376":"autumn","MB901C":"spring","MV011":"spring","MV168":"集中","MV241":"spring","5WW104":"autumn","211005A":"spring","211006":"spring","211009":"autumn","211010":"spring","211011":"spring","211016":"autumn","211112":"spring","211114":"spring","211117":"spring","211118":"autumn","211123":"spring","211126":"autumn","211201A":"spring","211201B":"spring","211201C":"spring","211204A":"autumn","211210":"autumn","211212":"autumn","211303C":"spring","211304A":"autumn","211304C":"autumn","211313":"spring","211316":"autumn","211327B":"spring","211327E":"spring","211327F":"spring","211328E":"autumn","211328F":"autumn","220001A":"autumn","220001B":"autumn","220001C":"autumn","220004":"autumn","220101A":"spring","220101B":"spring","220101C":"spring","220201B1":"spring","220201B2":"spring","221003":"spring","221102":"spring","222002":"autumn","222003":"autumn","222005":"spring","222006":"autumn","222009":"spring","222010":"autumn","222015":"spring","222016":"autumn","222109":"spring","222110":"autumn","222123":"spring","222124":"autumn","222202":"autumn","222215":"spring","222216":"autumn","222220":"autumn","222251":"autumn","222302F":"autumn","222402F":"autumn","223102":"spring","223106":"autumn","223126":"autumn","223207":"spring","223208":"autumn","223301B":"spring","223301E":"spring","223302B":"autumn","223302E":"autumn","223401B":"spring","223401E":"spring","230001A":"spring","230301H":"autumn","231206":"spring","231208":"spring","231223":"spring","231237":"spring","231238":"autumn","231241":"spring","231245":"spring","231247":"spring","231248":"autumn","231250":"autumn","231302A":"spring","231302B":"spring","231302F":"spring","231303A":"autumn","231303B":"autumn","231303F":"autumn","231403C":"spring","231403K":"spring","231404C":"autumn","231404K":"autumn","231405C":"spring","231405K":"spring","231406C":"autumn","231406K":"autumn","232103":"autumn","232104":"spring","232105":"autumn","232107":"spring","232108":"autumn","232201":"spring","232206":"autumn","232223":"autumn","232301A":"spring","232403B":"spring","232403D":"spring","232404B":"autumn","232405B":"spring","232406B":"autumn","233103":"spring","233223":"autumn","233302C":"spring","233401E":"spring","233403A":"spring","233403E":"spring","233405A":"spring","233405E":"spring","234206":"autumn","234212":"autumn","234302A":"spring","234302B":"spring","234303A":"autumn","234303B":"autumn","234404A":"spring","234404B":"spring","234409C":"spring","234409E":"spring","234410C":"autumn","234410E":"autumn","234411E":"spring","234412E":"autumn","240001":"spring","241105":"autumn","241106":"spring","241201":"autumn","241203":"spring","241212":"spring","241213":"autumn","241225":"spring","241301D":"spring","241301E":"spring","241302B":"spring","241302C":"spring","241303A":"autumn","241303C":"autumn","241303F":"autumn","241401B":"spring","241404":"autumn","241505":"spring","241508":"spring","241509H":"autumn","341405":"autumn","341502A":"spring","341502B":"spring","242002":"autumn","242101":"spring","242103":"spring","242205":"spring","242206":"spring","242209":"autumn","242211":"autumn","242215":"spring","242223":"spring","242230":"spring","242236":"spring","242241":"autumn","242244":"autumn","242247":"spring","242248":"autumn","242302B":"spring","242302C":"spring","242302F":"spring","242306":"autumn","242307":"autumn","242401A":"spring","242401E":"spring","242402E":"autumn","242403E":"spring","242404E":"autumn","242501":"autumn","2SK103":"spring","2SK301":"autumn","2SK411":"spring","2SK421":"spring","2SK512":"autumn","2SK518":"spring","2SK60101":"spring","2SK60102":"spring","2SK60103":"spring","2SK60104":"spring","2SK60106":"spring","2SK60108":"spring","2SK60110":"spring","2SK60112":"spring","2SK60213":"autumn","2SK60214":"autumn","2SK60215":"autumn","2SK60216":"autumn","2SK60218":"autumn","2SK60220":"autumn","2SK60222":"autumn","2SK60224":"autumn","2SK612":"spring","2SK615":"autumn","2SK617":"autumn","2SK622":"autumn","2SK628":"spring","2SK701":"spring","2SK704":"spring","2SK706":"autumn","2SK707":"spring","2SK708":"autumn","2SK723":"autumn","2SK724":"autumn","2SK731":"autumn","2SK734":"spring","2SK738":"spring","2CC001":"autumn","2CC301C":"spring","2CC301D":"spring","2CC301E":"autumn","2CC301F":"autumn","2CC301G":"autumn","2CC301H":"autumn","2CC302":"autumn","2CC401":"autumn","2CC402":"autumn","2CC403":"spring","2CC404":"spring","2CC405":"autumn","2CC406":"spring","2CC407":"spring","2CC408":"spring","2FF20501":"autumn","2FF254A":"spring","2FF25501":"spring","2FF25502":"spring","2FF25503":"spring","2FF25504":"spring","2FF25505":"spring","2FF25506":"spring","2FF25507":"spring","2FF25508":"spring","2FF25509":"spring","2FF25510":"spring","2FF25601":"autumn","2FF25602":"autumn","2FF25603":"autumn","2FF25604":"autumn","2FF25605":"autumn","2FF25606":"autumn","2FF25607":"autumn","2FF25608":"autumn","2FF25609":"autumn","2FF25610":"autumn","2JJ210":"autumn","250901":"spring","251501":"autumn","251504A":"spring","251508":"spring","251514":"spring","252501":"autumn","252504A":"spring","252506":"autumn","252508":"spring","252514":"spring","252804B":"autumn","241405":"autumn","241502A":"spring","241502B":"spring"};</script>
+    <script>window.__ONDEMAND = {"C05110040":"spring","C05110170":"spring","C05210600":"spring","C05210630":"spring","C07217020":"spring","C07227110":"spring","C07227360":"autumn","C10011010":"spring","C10011020":"spring","C10011030":"spring","C10011040":"spring","C10011050":"spring","C10011060":"spring","C10011070":"spring","C10011080":"spring","C10011090":"spring","C10011180":"spring","C10011190":"spring","C10011200":"spring","C10011210":"spring","C10011220":"spring","C10011230":"spring","C10012250":"spring","C10048560":"autumn","C10048570":"autumn","C10048580":"spring","C10048620":"spring","C11214490":"spring","C11214500":"spring","C11404370":"spring","C11404690":"autumn","C20011010":"spring","C20011050":"spring","C20032130":"autumn","C20032140":"autumn","C92008060":"autumn","C92008070":"autumn","TD1002570":"spring","TD1002600":"autumn"};</script>
 <!-- master28: Sortable は同期読み込みしない。tt-snap-boot の後でも
      同期タグは本体スクリプトのパースをブロックしていた（CDN を
      2500ms 遅延させると firstRender が 839ms→2878ms になることを
@@ -7291,7 +7342,7 @@ window.__ensureSortable = function(cb){
       /* 今日は実時計（端末の日時）で判定する。月–土は 0–5、日曜は -1（今日なし） */
       var TODAY_IDX = (function(){ var d = new Date().getDay(); return (d >= 1 && d <= 6) ? d - 1 : -1; })();
       /* 今週の週数：その学期の授業開始日（公式学年暦）を第1週の起点として、7日ごとに数える（開始曜日が週途中でも各曜日の第N回と一致する） */
-      var TERM_STARTS = { spring:"2026-04-13", autumn:"2026-09-11" }; /* OTSUMA 2026年度学年暦（公式）: 前期授業開始4/8・後期授業開始9/18 */
+      var TERM_STARTS = { spring:"2026-04-13", autumn:"2026-09-11" }; /* OTSUMA 2026年度 学事予定表（公式）: 前期授業開始4/13・後期授業開始9/11 */
       function curWeekFor(term){
         var s = TERM_STARTS[term] || TERM_STARTS[TT_TERM];
         if (!s) return 8;
@@ -7303,6 +7354,43 @@ window.__ensureSortable = function(cb){
         return w < 1 ? 1 : w;
       }
       var CUR_WEEK = 8; /* 旧互換のための残置。実際の週判定は curWeekFor(c.term) */
+      var TERM_ENDS = { spring:"2026-07-29", autumn:"2027-01-18" }; /* OTSUMA 2026年度 学事予定表（公式）: 前期授業終了7/29・後期授業終了1/18 */
+      /* 授業週の序数（表示用）：学期開始日から7日刻みの週のうち、その週に授業日
+         （月–土で NO_CLASS_DATES に無い日）が1日でもある週だけを数える。
+         冬季休業のように週の途中から休みが始まる週は、授業日が残っていれば
+         授業の週として数え、丸ごと休業の週は数えない。学期終了後は総授業週数で止まる。
+         curWeekFor（暦週）は開催モデルの内部判定用にそのまま残す。 */
+      function classWeekFor(term){
+        var s = TERM_STARTS[term] || TERM_STARTS[TT_TERM];
+        var e = TERM_ENDS[term] || TERM_ENDS[TT_TERM];
+        if (!s || !e) return curWeekFor(term);
+        var st = parseDateStr(s), en = parseDateStr(e);
+        var nw = new Date();
+        var td = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate());
+        if (td < st) return 1;
+        var limit = td > en ? en : td;
+        var count = 0;
+        for (var wOff = 0; ; wOff += 7){
+          var ws = new Date(st.getFullYear(), st.getMonth(), st.getDate() + wOff);
+          if (ws > limit) break;
+          var has = false;
+          for (var k = 0; k < 7; k++){
+            var d = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + k);
+            if (d > limit) break; /* 判定は今日（学期中は今日、終了後は終了日）までの授業日で数える */
+            var dow = d.getDay();
+            if (dow >= 1 && dow <= 6 && !NO_CLASS_DATES[classDateStr(d)]){ has = true; break; }
+          }
+          if (has) count++;
+        }
+        return count < 1 ? 1 : count;
+      }
+      /* 週目ピルの表示値：授業週の序数を、その科目の授業計画の回数で上限を切る
+         （全14回の科目で15週目と表示しない） */
+      function displayWeekFor(c){
+        var w = classWeekFor(c.term);
+        var n = sessionItems(c).length;
+        return n > 0 ? Math.min(w, n) : w;
+      }
 
       /* ===== 起動構造化（2026-12-10 step2）: 科目カタログ（courses-light.js）
          は初回描画の経路から外し、遅延ロードする。初回描画に必要なのは
@@ -7336,7 +7424,7 @@ window.__ensureSortable = function(cb){
       /* ===== オンデマンド科目（第5弾） =====
          大妻女子大学シラバス上の曜限は通常コマとして light データに入っているが、実施は
          曜日・時限なしのオンデマンド授業。window.__ONDEMAND（科目コード→学期、
-         rich データの「授業実施方法：オンデマンド授業」から抽出した98科目）が
+         courses-light / courses-rich の実データから、授業形態に「オンデマンド」を含む科目と教室欄が online の科目を抽出した39科目（2026-12-29再生成・全キー公式コード母数内））が
          正本。該当レコードの複製（period=7・odVirtual、曜日なし分は
          月曜列に寄せる）を COURSES 末尾に足し、
          既存のオンデマンド行（courseAt(di,7) / slotText / __ttOccupied の
@@ -7653,15 +7741,15 @@ window.__ensureSortable = function(cb){
         if (planConf(c) === "rule") return si;      /* 対応が規則として立つ科目は計画回数＝開催数 */
         return Math.min(curWeekFor(c.term), 16) * slots.length;   /* 未確定: 経過した開催のみ。学期は最大16週として上限を切る（未来や終了後を推測で作らない） */
       }
-      /* 大妻女子大学 2026年度の通常授業なし日（公式学年暦・現代教養学部版）。
-         祝日は授業実施日が多い（5/4・5/5・5/6・7/20・9/21・9/22・9/23・
-         10/12・11/3・11/23 は授業日）ため、一般の祝日表は使わない。
-         含む: 創立記念日4/30、補講日7/24・7/27・1/19〜21、試験7/28〜8/3・
-         1/25〜29、夏期休暇8/4〜9/17、大学祭前後休講11/13・11/16、
-         冬期休暇12/23〜1/3、共通テスト前日休講1/15。
-         部分休講（12/15の3〜5限補講、12/22の2限休講）は全学休講ではない
-         ため入れない。大学院は日程が一部異なる（学部版を正とする）。 */
-      var NO_CLASS_DATES = {"2026-04-30":1,"2026-11-13":1,"2026-11-16":1,"2027-01-15":1,"2026-07-24":1,"2026-07-25":1,"2026-07-26":1,"2026-07-27":1,"2026-07-28":1,"2026-07-29":1,"2026-07-30":1,"2026-07-31":1,"2026-08-01":1,"2026-08-02":1,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-06":1,"2026-08-07":1,"2026-08-08":1,"2026-08-09":1,"2026-08-10":1,"2026-08-11":1,"2026-08-12":1,"2026-08-13":1,"2026-08-14":1,"2026-08-15":1,"2026-08-16":1,"2026-08-17":1,"2026-08-18":1,"2026-08-19":1,"2026-08-20":1,"2026-08-21":1,"2026-08-22":1,"2026-08-23":1,"2026-08-24":1,"2026-08-25":1,"2026-08-26":1,"2026-08-27":1,"2026-08-28":1,"2026-08-29":1,"2026-08-30":1,"2026-08-31":1,"2026-09-01":1,"2026-09-02":1,"2026-09-03":1,"2026-09-04":1,"2026-09-05":1,"2026-09-06":1,"2026-09-07":1,"2026-09-08":1,"2026-09-09":1,"2026-09-10":1,"2026-09-11":1,"2026-09-12":1,"2026-09-13":1,"2026-09-14":1,"2026-09-15":1,"2026-09-16":1,"2026-09-17":1,"2026-12-23":1,"2026-12-24":1,"2026-12-25":1,"2026-12-26":1,"2026-12-27":1,"2026-12-28":1,"2026-12-29":1,"2026-12-30":1,"2026-12-31":1,"2027-01-01":1,"2027-01-02":1,"2027-01-03":1,"2027-01-19":1,"2027-01-20":1,"2027-01-21":1,"2027-01-22":1,"2027-01-23":1,"2027-01-24":1,"2027-01-25":1,"2027-01-26":1,"2027-01-27":1,"2027-01-28":1,"2027-01-29":1};
+      /* 大妻女子大学 2026年度の通常授業なし日。大妻女子大学公式サイトの
+         学事予定表（https://www.otsuma.ac.jp/about/basic/schedule/）で
+         実物確認した期間のみで構成する（2026-12-29確認）:
+         前期補講・試験7/30〜8/5、夏季休業8/6〜9/10、冬季休業12/24〜1/6、
+         大学入学共通テスト実施日1/16、後期補講・試験1/19〜25。
+         学事予定表に個別の休講日（大学祭・創立記念日等）の記載が無いため、
+         推測で個別日は入れない。祝日も授業実施の明示が無いため一律休講にしない。
+         以前の表は土台大学の学年暦が残っていたため全差し替えした。 */
+      var NO_CLASS_DATES = {"2026-07-30":1,"2026-07-31":1,"2026-08-01":1,"2026-08-02":1,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-06":1,"2026-08-07":1,"2026-08-08":1,"2026-08-09":1,"2026-08-10":1,"2026-08-11":1,"2026-08-12":1,"2026-08-13":1,"2026-08-14":1,"2026-08-15":1,"2026-08-16":1,"2026-08-17":1,"2026-08-18":1,"2026-08-19":1,"2026-08-20":1,"2026-08-21":1,"2026-08-22":1,"2026-08-23":1,"2026-08-24":1,"2026-08-25":1,"2026-08-26":1,"2026-08-27":1,"2026-08-28":1,"2026-08-29":1,"2026-08-30":1,"2026-08-31":1,"2026-09-01":1,"2026-09-02":1,"2026-09-03":1,"2026-09-04":1,"2026-09-05":1,"2026-09-06":1,"2026-09-07":1,"2026-09-08":1,"2026-09-09":1,"2026-09-10":1,"2026-12-24":1,"2026-12-25":1,"2026-12-26":1,"2026-12-27":1,"2026-12-28":1,"2026-12-29":1,"2026-12-30":1,"2026-12-31":1,"2027-01-01":1,"2027-01-02":1,"2027-01-03":1,"2027-01-04":1,"2027-01-05":1,"2027-01-06":1,"2027-01-16":1,"2027-01-19":1,"2027-01-20":1,"2027-01-21":1,"2027-01-22":1,"2027-01-23":1,"2027-01-24":1,"2027-01-25":1};
       function classDateStr(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
       function isClassDay(d){
         if (NO_CLASS_DATES[classDateStr(d)]) return false;
@@ -7775,8 +7863,7 @@ window.__ensureSortable = function(cb){
          no dedicated screen, no confirmation step. Appears only as: settings
          (My tab) and the detection chip (next-class strip). The student's own
          location is used ONLY on this device: while the setting is ON, the
-         browser's geolocation is asked whether the device is near Zenpukuji
-         Campus, and presence during a class period is recorded as attendance
+         browser's geolocation is asked whether the device is near the campus, and presence during a class period is recorded as attendance
          ("a") in sessState — the same store and save path as a manual record.
          Coordinates are never sent to any server and never saved; only the
          attendance result is kept. A manual record always wins (auto-fill
@@ -7793,7 +7880,7 @@ window.__ensureSortable = function(cb){
          座標は Google Maps の大妻女子大学プレイスピン (35.7098017, 139.5913725)。
          大学公式サイトに緯度経度は公開されていないため、Eito確認待ち。
          座標はキャンパス中心の概略値で、精密な測量値ではない。 */
-      var GEO_CAMPUS = { lat: 35.6925, lon: 139.7420, radiusM: 350 }; /* 大妻 千代田キャンパス(千代田区三番町)概略座標 ※推測値・公式確認未了 */
+      var GEO_CAMPUS = { lat: 35.6919, lon: 139.7433, radiusM: 350 }; /* 大妻 千代田キャンパス中心 (2026-12-29 実物確認): 公式所在地 千代田区三番町12 のジオコーディング (35.6908, 139.7419) と、キャンパス範囲 (西:図書館棟 139.7413 〜 東:K棟 139.7458 / 南:図書館棟 35.6900 〜 北:H棟 35.6939) から中心を算出。半径350mは範囲の半対角 (約325m) に余裕を持たせた値 */
       function geoDistanceM(lat1, lon1, lat2, lon2){
         var R = 6371000, rad = Math.PI / 180;
         var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
@@ -8457,7 +8544,7 @@ window.__ensureSortable = function(cb){
          フェンス／watcher は「設定 ON のときだけ」動く。出席のルール
          （maybeAutoRecordAttendance）は全方式で完全に同一。座標は
          判定にだけ使い、保存も送信もしない（B案のまま）。 ---------- */
-      var CAMPUS_FENCES = [ { id: "chiyoda", lat: 35.6925, lon: 139.7420, radiusM: 560 }, { id: "tama", lat: 35.6155, lon: 139.4085, radiusM: 560 } ] /* 大妻: 千代田+多摩の2キャンパス ※座標は公式所在地からの概略値・推測を含む (BUILD-REPORT参照) */;
+      var CAMPUS_FENCES = [ { id: "chiyoda", lat: 35.6919, lon: 139.7433, radiusM: 350 }, { id: "tama", lat: 35.6127, lon: 139.4078, radiusM: 400 } ] /* 大妻: 千代田+多摩の2キャンパス (2026-12-29 実物確認)。中心は公式所在地のジオコーディング (千代田区三番町12 / 多摩市唐木田2-7-1 → 35.6127, 139.4078)、半径は各キャンパスの実際の広がりに合わせた値 (千代田: 半対角約325m→350m / 多摩: 中心から南西端・北東端とも約350m→400m) */;
       var nativeGeoWatcherId = null;   /* Android watcher の id（従来どおり） */
       var nativeGeoStarting = false;
       var nativeFenceStarted = false;  /* iOS: フェンス登録済みか */
@@ -8713,11 +8800,13 @@ window.__ensureSortable = function(cb){
          追跡・履歴・位置共有はしない。座標はメモリ上だけに保持し、保存・
          送信は一切しない（従来方針どおり）。公式マップ画像は模式図のため
          ピンの位置は目安。投影の対応付け：画像の範囲を千代田キャンパス周辺
-         の緯度経度ボックス（lat 35.7048–35.7148 / lon 139.5864–139.5964、
-         約1km四方）とみなす等角投影。ボックスは、350m 判定円（直径700m）
-         が画像内に収まる大きさにした。
-         キャンパス中心 GEO_CAMPUS は画像中央（50%, 50%）に対応する。 */
-      var MAP_GEO_BOX = { latMin: 35.7048, latMax: 35.7148, lonMin: 139.5864, lonMax: 139.5964 };
+         の緯度経度ボックス（lat 35.68942–35.69429 / lon 139.74067–139.74637）
+         とみなす等角投影。ボックスは 2026-12-29 に公式マップ画像上の建物
+         位置へ較正した（西端=図書館棟 139.7413 を画像左11%、東端=K棟
+         139.7458 を画像右90%、北端=H棟 35.6939 を画像上8%、南端=図書館棟
+         35.6900 を画像下88%に対応付け）。模式図のため厳密には一致しない。
+         キャンパス中心 GEO_CAMPUS は画像のほぼ中央に対応する。 */
+      var MAP_GEO_BOX = { latMin: 35.68942, latMax: 35.69429, lonMin: 139.74067, lonMax: 139.74637 };
       var geoLastLat = null, geoLastLon = null; /* 直近の実測（メモリのみ・保存しない） */
       var geoLastAccuracy = null; /* 直近の実測の精度(m)。250超は表示専用（出席判定に使わない） */
       var geoFixFailed = false;   /* 直近の明示測位が失敗した（未取得と区別して表示する） */
@@ -9089,24 +9178,55 @@ window.__ensureSortable = function(cb){
       }
 
       /* ===== プロフィール（アプリ全体で1つ。マイ画面と履修登録で共有） =====
-         学部・学科は調査レポート確定の1学部6学科のみ（出典：大妻女子大学学則
-         第4条ほか、レポート Part A5・トリプルチェック済み）。リストに無い
-         組み合わせは作らない。保持はセッション内のみ（モック）。 */
+         学部・学科は大妻女子大学学則第3条（公式「学生生活ガイド2026」掲載）と
+         シラバス収集データの実在区分に基づく。人間関係学部は2026年度学則の
+         学部一覧には無いが在学生がいるため、シラバス実在の学科を残す。
+         リストに無い組み合わせは作らない。保持はセッション内のみ（モック）。 */
       var FACULTY_DEPTS = {
-        "現代教養学部": [
-          "人文学科",
-          "国際社会学科",
-          "経済経営学科",
+        "家政学部": [
+          "被服学科",
+          "食物学科 食物学専攻",
+          "食物学科 管理栄養士専攻",
+          "児童学科 児童学専攻",
+          "児童学科 児童教育専攻",
+          "ライフデザイン学科"
+        ],
+        "文学部": [
+          "日本文学科",
+          "英語英文学科",
+          "コミュニケーション文化学科"
+        ],
+        "社会情報学部": [
+          "社会情報学科 社会生活情報学専攻",
+          "社会情報学科 環境情報学専攻",
+          "社会情報学科 情報デザイン専攻"
+        ],
+        "比較文化学部": [
+          "比較文化学科"
+        ],
+        "データサイエンス学部": [
+          "データサイエンス学科"
+        ],
+        "人間共生学部": [
+          "社会学科",
           "心理学科",
-          "社会コミュニケーション学科",
-          "情報数理科学科"
+          "福祉学科",
+          "共生デザイン学科"
         ],
-        "人間科学研究科": [
-          "人間文化科学専攻",
-          "人間社会科学専攻"
+        "人間関係学部": [
+          "人間関係学科 社会学専攻",
+          "人間関係学科 社会・臨床心理学専攻",
+          "人間福祉学科"
         ],
-        "理学研究科": [
-          "数学専攻"
+        "短期大学部": [
+          "家政科 家政総合コース",
+          "家政科 食と栄養コース"
+        ],
+        "人間文化研究科": [
+          "現代社会研究専攻",
+          "言語文化学専攻",
+          "人間生活科学専攻",
+          "臨床心理学専攻"
         ]
       };
       var AVATAR_COLORS = [
@@ -9867,7 +9987,7 @@ window.__ensureSortable = function(cb){
         var rooms = roomsOfCourse(c, effRoom);
         if (!rooms.length) return;
         mapCtx = { code: code, rooms: rooms };
-        setMapCampus("yotsuya"); /* 収録科目の教室はすべて千代田なので、開くときは必ず千代田 */
+        setMapCampus("yotsuya"); /* 開くときは千代田を表示（多摩キャンパスはトグルで切替可能） */
         var chg = effChange(code, (c && c.day != null) ? dateStrForWeekday(c.day, 0) : null);
         var changed = !!(chg && chg.type === "room" && effRoom === chg.newRoom);
         document.getElementById("map-target-sub").textContent =
@@ -9904,8 +10024,8 @@ window.__ensureSortable = function(cb){
         }
       }
 
-      /* ---------- campus switcher inside the map sheet (OTSUMA: 千代田のみ) ----------
-         Zenpukuji keeps the existing behaviour exactly (room chip → building
+      /* ---------- campus switcher inside the map sheet (OTSUMA: 千代田／多摩) ----------
+         The main campus keeps the existing behaviour exactly (room chip → building
          blinks). Mejiro Seibo shows the official campus-map image itself;
          its two buildings pulse from the chips above the map, ready for
          future nursing courses. Switching never touches mapCtx. */
@@ -9925,7 +10045,20 @@ window.__ensureSortable = function(cb){
         if (sc) sc.scrollTop = 0;
       }
       var mejiroSel = null; /* "m1" | "m2" | null */
-      var MEJIRO_INFO = {} /* OTSUMA: second campus does not exist, so empty. */;
+      var MEJIRO_INFO = {
+        "t1": "<b>1号館</b> ― 心理相談センター（1階）",
+        "t2": "<b>2号館</b> ― 健康センター（1階）・学生相談センター（1階）",
+        "t4": "<b>4号館（図書館棟）</b> ― 図書館（3・4階）",
+        "t5": "<b>5号館（体育館棟）</b>",
+        "t6": "<b>6号館</b> ― 共生社会文化研究所・英語教育研究所・教職総合支援センター・キャリア教育センター（4階）",
+        "t7": "<b>7号館</b>",
+        "tstairs": "<b>大階段</b>",
+        "tdori": "<b>学園通り</b>",
+        "tkyugi": "<b>球技場</b>",
+        "ttennis": "<b>テニスコート</b>",
+        "tground": "<b>全学共用運動場</b>",
+        "thiroba": "<b>たまっこ広場</b>"
+      }; /* OTSUMA: 多摩キャンパスの建物情報（公式キャンパスマップの表記による） */
       function setMejiroBldg(key){
         mejiroSel = (mejiroSel === key) ? null : key;
         document.querySelectorAll("#map-stage-mejiro .map-hl").forEach(function(g){
@@ -9945,7 +10078,7 @@ window.__ensureSortable = function(cb){
          Clones the stage (official image + the current highlight) into a
          fixed full-screen layer; zoom buttons resize the clone and the pan
          area scrolls. On open it scrolls so the blinking building is centred.
-         Works for whichever campus stage is passed in (OTSUMA: 千代田のみ). */
+         Works for whichever campus stage is passed in (OTSUMA: 千代田／多摩). */
       var mapZoom = 2.2;
       function applyMapZoom(){
         var cl = document.querySelector("#map-full-slot .map-stage");
@@ -10767,7 +10900,7 @@ function __splitGrading(rows){
           '</ul>' +
           courseSchedHTML(c) +
           '<div class="panel"><div class="ph">成績評価</div>'+gradHtml+'</div>' +
-          '<div class="panel"><div class="ph">授業計画 <span class="weekpill">'+curWeekFor(c.term)+'週目</span></div>'+planHtml+
+          '<div class="panel"><div class="ph">授業計画 <span class="weekpill">'+displayWeekFor(c)+'週目</span></div>'+planHtml+
             (geoAutos.some(function(d){ return d.code===code && geoEnabled && geoPerCourse[code] !== false; }) ? '<p class="src-note" style="margin-top:10px;line-height:1.75">違ったらその回をタップで修正（本人記録が優先）<br>確定は不要</p>' : '') +
             '<p class="src-note" style="margin-top:8px">この授業は全'+sessionItems(c).length+'回です' + (function(){ var pi = planItems(c); var np = 0, nn = 0; pi.forEach(function(x){ if (x.kind === "p") np++; if (x.kind === "n") nn++; }); var t = ""; if (np) t += "。部の概要" + np + "件"; if (nn) t += (np ? "と" : "。") + "備考" + nn + "件"; if (t) t += "は授業回数に含めていません"; return t; })() + '。進行は休講・補講で前後します。各回をタップすると、その回だけの出欠を記録できます。</p>' + (planConf(c) === 'unresolved' ? '<p class="src-note" style="margin-top:8px">この科目はシラバスの記載形式のため、授業内容と開催回の対応が確定していません。出欠は開催順に記録されます。</p>' : '') + '</div>' +
           (function(){
@@ -10808,7 +10941,7 @@ function __splitGrading(rows){
               '<div class="panel"><div class="ph">課題等に対するフィードバック方法</div><p style="font-size:13.5px;margin:0">'+(fbVal ? esc(fbVal) : '<span style="color:var(--app-sub)">シラバスに記載なし</span>')+'</p></div>';
           })() +
           '<a class="syl-link" href="https://office2.bb.otsuma.ac.jp/syllabus.html" target="_blank" rel="noopener">大妻女子大学シラバスで原文を見る<span class="arr">↗</span></a>' +
-          '<p class="src-note" style="margin:-6px 0 12px">東京女子では大妻女子大学シラバスの詳細ページ自体が全文ページのため、「ブラウザで全文を見る」リンクは無く、ページ上部に印刷ボタンがあります。公式サイトのシラバス検索から年度2026＋登録コード '+c.code+' で原文を開けます。</p>' +
+          '<p class="src-note" style="margin:-6px 0 12px">大妻女子大学シラバスの詳細ページは全文ページのため、「ブラウザで全文を見る」リンクは無く、ページ上部に印刷ボタンがあります。公式サイトのシラバス検索から年度2026＋登録コード '+c.code+' で原文を開けます。</p>' +
           '<div class="panel"><div class="ph">テキスト（教科書）</div><p style="font-size:13.5px;margin:0">'+esc(c.textbook)+'</p></div>' +
           '<div class="panel"><div class="ph">科目情報</div>' +
             (function(){ var _p=[]; if(c.fac)_p.push(esc(c.fac)); if(c.form)_p.push(esc(c.form)); if(c.numbering)_p.push('ナンバリング '+c.numbering+(c.level?'（'+c.level+'）':'')); return _p.length?'<p style="font-size:13.5px;margin:0 0 6px">'+_p.join('／')+'</p>':''; })() +
@@ -11442,7 +11575,7 @@ function __splitGrading(rows){
       function renderFacFilter(){
         var facs = ["すべて"];
         COURSES.forEach(function(c){ var f = (c.fac || "").split(" ")[0]; if (!f || f === "（なし）") return; if (facs.indexOf(f)<0) facs.push(f); });
-        var FAC_ORDER = ["人文学科", "国際社会学科", "経済経営学科", "心理学科", "社会コミュニケーション学科", "情報数理科学科", "人間科学研究科", "理学研究科", "博士後期課程", "国際英語学科", "心理・コミュニケーション学科", "数理科学科"];
+        var FAC_ORDER = ["家政学部", "文学部", "社会情報学部", "比較文化学部", "データサイエンス学部", "人間共生学部", "人間関係学部", "短期大学部", "大学院"];
         facs.sort(function(a, b){ if (a === "すべて") return -1; if (b === "すべて") return 1; var ia = FAC_ORDER.indexOf(a); if (ia < 0) ia = 999; var ib = FAC_ORDER.indexOf(b); if (ib < 0) ib = 999; return ia - ib; });
         var el = document.getElementById("fac-filter");
         el.innerHTML =
@@ -11459,7 +11592,7 @@ function __splitGrading(rows){
       var catOpen = false;
       var __catFilterAvail = null;
       var CAT_FILTERS = [["すべて", "すべて"], ["common", "全学共通"], ["major", "学科・専攻"], ["cert", "教職・資格"], ["grad", "大学院"]];
-      function catDataAvail(){ return true; } /* master6: 東京女子の区分は cat 由来で全科目に付くため常時表示 */
+      function catDataAvail(){ return true; } /* 大妻の区分は cat 由来で全科目に付くため常時表示 */
       function renderCatFilter(){
         var el = document.getElementById("cat-filter");
         if (!el) return;
@@ -11588,7 +11721,7 @@ function __splitGrading(rows){
       }
 
       /* ---------- timeline ---------- */
-      var TIMELINE = [["4/1", "水", "入学式", "2026年度"], ["4/8", "水", "前期授業開始", ""], ["4/30", "木", "創立記念日", "休業日"], ["7/23", "木", "前期授業終了", ""], ["7/24・27", "", "前期補講日", ""], ["7/28〜8/3", "", "前期試験期間", ""], ["8/4〜9/17", "", "夏期休暇", ""], ["9/18", "金", "後期授業開始", ""], ["11/14・15", "", "大学祭（VERA祭）", "11/13・16は終日休講"], ["12/23〜1/3", "", "冬期休暇", "1/4授業再開"], ["1/22", "金", "後期授業終了", ""], ["1/25〜29", "", "後期試験期間", ""]]; /* OTSUMA 2026年度学年暦（公式・現代教養学部版） */
+      var TIMELINE = [["4/4", "土", "入学式", "2026年度"], ["4/13", "月", "前期授業開始", ""], ["7/29", "水", "前期授業終了", ""], ["7/30〜8/5", "", "前期補講・試験期間", ""], ["8/6〜9/10", "", "夏季休業", ""], ["9/11", "金", "後期授業開始", ""], ["12/24〜1/6", "", "冬季休業", "1/7授業再開"], ["1/16・17", "", "大学入学共通テスト", ""], ["1/18", "月", "後期授業終了", ""], ["1/19〜25", "", "後期補講・試験期間", ""], ["3/25", "木", "卒業証書・学位記授与式", ""]]; /* OTSUMA 2026年度 学事予定表（公式サイトで実物確認 2026-12-29） */
       var tlEl = document.getElementById("timeline");
       if (tlEl) tlEl.innerHTML = TIMELINE.map(function(t){
         return '<div class="tl-item"><div class="tl-date"><b>'+t[0]+'</b><span>'+t[1]+'</span></div><div><div class="tt2">'+t[2]+'</div><div class="td2">'+t[3]+'</div></div></div>';
@@ -11606,49 +11739,34 @@ function __splitGrading(rows){
          does not locate (prayer room, nursery, guard stations…) is left out
          rather than guessed — the tab says so under the lists. */
       var TAB_BLDGS = [
-        ["A","本館","1931年・登録有形文化財。キャンパスのシンボル"],
-        ["B","7号館（西校舎）","1924年・教室棟・登録有形文化財"],
-        ["C","1号館","事務棟・1968年"],
-        ["D","18号館","学生相談室（1階受付）"],
-        ["E","2号館","学務課・学生生活課・キャリア・センター・国際交流センター"],
-        ["F","3号館",""],
-        ["G","24号館","安井てつ記念ホール・教室棟・約500人収容の大教室"],
-        ["H","4号館","研究室棟・エンパワーメント・センター"],
-        ["I","8号館","研究室棟・8201室は英語センター"],
-        ["J","9号館","教室棟・マルチメディア＆ネットワークラボ"],
-        ["K","図書館","1996年・蔵書約59万冊"],
-        ["L","51号館","教室棟・心理臨床センター"],
-        ["M","72年館","同窓会"],
-        ["N","グラウンド","天然芝・テニスコート"],
-        ["O","11号館","学生ホール・購買センター・カフェテリア"],
-        ["P","桜寮","2016年・2人部屋・定員190"],
-        ["Q","楓寮","1984年・1人部屋・定員99"],
-        ["R","25号館","体育館棟・アリーナ・トレーニングルーム"],
-        ["S","23号館","教室・研究室棟・約300人収容の大教室"],
-        ["T","14号館","安井記念館・キリスト教センター・1925年"],
-        ["U","16号館","外国人教師館・女性学研究所・1924年"],
-        ["V","17号館","ライシャワー館・国際交流センター・1927年"],
-        ["W","22号館","部室棟・学友会公認サークルの部室"],
-        ["X","6号館北側の建物","公式キャンパスマップの凡例に記載がありません"],
-        ["Y","6号館（東校舎）","1927年・教室棟・登録有形文化財"],
-        ["Z","チャペル・講堂","1938年・登録有形文化財・毎朝礼拝"]
+        ["A","A棟","児童臨床研究センター（地下1階）・管理栄養士・栄養スキルアップセンター（3階）・英語教育研究所（3階）"],
+        ["B","B棟","健康センター（1階）・学生相談センター（1階）"],
+        ["C","C棟",""],
+        ["D","D棟",""],
+        ["E","E棟","社会連携センター（1階）・国際センター（2階）・教職総合支援センター（4階）・キャリア教育センター（4階）"],
+        ["F","F棟",""],
+        ["G","G棟",""],
+        ["H","H棟",""],
+        ["J","J棟",""],
+        ["K","K棟",""],
+        ["lib","図書館棟","図書館（地下1階〜4階）・大妻女子大学博物館（地下1階）・草稿・テキスト研究所（5階）・人間生活文化研究所（6階）"],
+        ["kodo","大妻講堂",""],
+        ["kotaka","大妻コタカ記念会館",""],
+        ["hiroba","つまっこひろば","広場"]
       ];
       var TAB_FACS = [
-        ["図書館","K","蔵書約59万冊・グループ閲覧室・個人ブース"],
-        ["購買センター","O","11号館・文具や日用品の購入"],
-        ["カフェテリア",["E","O"],"2号館と11号館にあります"],
-        ["学生ホール","O","11号館・休み時間や放課後に利用できるホール"],
-        ["保健室","A","本館1階・健康診断・応急処置・健康相談"],
-        ["学生相談室","D","18号館1階受付・臨床心理士・公認心理師が対応"],
-        ["グラウンド","N","天然芝・ラクロスなどのサークル活動"],
-        ["テニスコート",["N","O"],"グラウンドと11号館屋上にあります"],
-        ["チャペル・講堂","Z","1938年・毎朝礼拝・入学式や卒業式の会場"],
-        ["体育館","R","25号館・アリーナ・トレーニングルーム"],
-        ["桜寮","P","キャンパス内の寮・2人部屋・定員190"],
-        ["楓寮","Q","キャンパス内の寮・1人部屋・定員99"],
-        ["キャリア・センター","E","2号館2階・就職・進路の相談"],
-        ["学務課","E","2号館1階・履修・成績・証明書などの手続き"],
-        ["学生生活課","E","2号館1階・奨学金・サークル・寮などの相談"]
+        ["図書館","lib","図書館棟・地下1階〜4階"],
+        ["大妻女子大学博物館","lib","図書館棟・地下1階"],
+        ["健康センター","B","B棟1階"],
+        ["学生相談センター","B","B棟1階"],
+        ["児童臨床研究センター","A","A棟地下1階"],
+        ["英語教育研究所","A","A棟3階"],
+        ["社会連携センター","E","E棟1階"],
+        ["国際センター","E","E棟2階"],
+        ["教職総合支援センター","E","E棟4階"],
+        ["キャリア教育センター","E","E棟4階"],
+        ["大妻講堂","kodo","D棟前"],
+        ["つまっこひろば","hiroba","広場"]
       ];
       var tabMapSelId = null;
       function tabChip(id, label, search){
@@ -11728,6 +11846,14 @@ function __splitGrading(rows){
           if (sub) sub.textContent = b[2];
         }
       });
+      /* OTSUMA: 多摩マーカー (data-mbldg) のタップで建物情報を表示する */
+      document.addEventListener("click", function(e){
+        var m = e.target && e.target.closest ? e.target.closest(".map-hl[data-mbldg]") : null;
+        if (!m) return;
+        var key = m.getAttribute("data-mbldg");
+        if (m.closest("#tabmap-stage-mejiro") || m.closest("#tabmap-full-slot")) setTabMejiroBldg(key);
+        else if (m.closest("#map-stage-mejiro") || m.closest("#map-full-slot")) setMejiroBldg(key);
+      });
       function tabFacIndexByLabel(label){
         for (var i = 0; i < TAB_FACS.length; i++){ if (TAB_FACS[i][0] === label) return i; }
         return -1;
@@ -11747,26 +11873,16 @@ function __splitGrading(rows){
       function facExtraWords(f){
         var n = f[0];
         if (n === "図書館") return "図書館 ライブラリ 本 としょかん";
-        if (n === "カフェテリア") return "食堂 学食 ランチ ごはん カフェ cafe";
-        if (n === "購買センター") return "購買 ストア 売店 ショップ 文具 本屋";
-        if (n === "保健室") return "健康 保健 医務室 けが ケガ";
-        if (n === "学生相談室") return "相談 カウンセリング こころ 悩み";
-        if (n === "チャペル・講堂") return "チャペル 礼拝 講堂 式典";
-        if (n === "体育館") return "体育 アリーナ スポーツ トレーニング";
-        if (n === "桜寮" || n === "楓寮") return "寮 りょう dormitory 住まい";
-        if (n === "テニスコート") return "テニス tennis コート";
-        if (n === "グラウンド") return "グラウンド グランド 芝生 運動場";
-        if (n === "みんなのトイレ") return "トイレ バリアフリートイレ 多目的トイレ wc お手洗い";
-        if (n === "学生食堂") return "食堂 学食 ランチ ごはん";
-        if (n.indexOf("LEOC") === 0) return "食堂 学食 ランチ ごはん レオック";
-        if (n.indexOf("S-Café") === 0 || n.indexOf("9Cafe") === 0) return "カフェ コーヒー cafe かふぇ";
-        if (n === "購買・キャンパスストア") return "購買 ストア 売店 ショップ 文具 本屋";
-        if (n === "セブン-イレブン") return "コンビニ セブンイレブン セブン seven";
-        if (n === "中央図書館") return "図書館 ライブラリ 本 としょかん";
-        if (n.indexOf("ウェルネス") === 0) return "健康 ウェルネス 保健 医務";
-        if (n === "AED") return "aed 救命 除細動器 えーいーでぃー";
-        if (n.indexOf("コピー機") === 0) return "コピー 印刷 プリント 複合機";
-        if (n === "優先駐車場") return "駐車場 パーキング 車 くるま";
+        if (n === "大妻女子大学博物館") return "博物館 展示 ミュージアム はくぶつかん";
+        if (n === "健康センター") return "健康 保健 保健室 医務室 けが ケガ";
+        if (n === "学生相談センター") return "相談 カウンセリング こころ 悩み 学生相談室";
+        if (n === "キャリア教育センター") return "就職 進路 キャリア 相談";
+        if (n === "国際センター") return "留学 国際交流 海外";
+        if (n === "教職総合支援センター") return "教職 教員免許 相談";
+        if (n === "社会連携センター") return "社会連携 地域";
+        if (n === "児童臨床研究センター") return "児童 臨床 相談";
+        if (n === "英語教育研究所") return "英語 英会話 研究所";
+        if (n === "大妻講堂") return "講堂 式典 ホール";
         return "";
       }
       function facilityCandidatesFor(raw){
@@ -11934,11 +12050,11 @@ function __splitGrading(rows){
         var r = preR;
         if (!r.err){
           /* OTSUMA: 教室番号と建物の対応は公式情報で確認できないため、教室番号での案内はしない。 */
-          fail("教室番号での建物案内には対応していません。設備名（例：図書館、食堂、保健室）で探してください。");
+          fail("教室番号での建物案内には対応していません。設備名（例：図書館、健康センター）で探してください。");
           return;
         }
-        if (r.err === "empty"){ fail("設備名を入力してください（例：図書館、食堂、保健室）。"); return; }
-        if (r.err === "format"){ fail("見つかりませんでした。設備名（例：図書館、食堂、保健室、チャペル）で探せます。"); return; }
+        if (r.err === "empty"){ fail("設備名を入力してください（例：図書館、健康センター）。"); return; }
+        if (r.err === "format"){ fail("見つかりませんでした。設備名（例：図書館、健康センター、キャリア教育センター）で探せます。"); return; }
         if (r.err === "mejiro-nobldg"){ fail("建物も入れてください（例：1-101）。"); return; }
         if (r.mejiro){
           if (tabMapCampus !== "mejiro") setTabMapCampus("mejiro");
@@ -11981,7 +12097,7 @@ function __splitGrading(rows){
           if (fr) fr.scrollIntoView({ block:"center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         });
       }
-      /* tab campus switcher (OTSUMA: 千代田のみ) — independent of the sheet's */
+      /* tab campus switcher (OTSUMA: 千代田／多摩) — independent of the sheet's */
       var tabMapCampus = "yotsuya";
       function setTabMapCampus(which){
         tabMapCampus = (which === "mejiro") ? "mejiro" : "yotsuya";
@@ -12090,19 +12206,20 @@ function __splitGrading(rows){
       var calIdx = (function(){ var n = new Date(); for (var i = 0; i < CAL_MONTHS.length; i++){ if (CAL_MONTHS[i].y === n.getFullYear() && CAL_MONTHS[i].m === n.getMonth()) return i; } return (n < new Date(2026, 3, 1)) ? 0 : CAL_MONTHS.length - 1; })();
       function dstr(y,m,d){ return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
       function calTodayStr(){ var n = new Date(); return dstr(n.getFullYear(), n.getMonth(), n.getDate()); }
-      /* 2026年度の分類は大妻女子大学公式学年暦（現代教養学部版）による
-         （master2で投入）。祝日は授業実施日が多いため個別に明示する。
-         大学院は日程が一部異なる（学部版を正とし注記する）。 */
+      /* 2026年度の分類は大妻女子大学公式サイトの学事予定表による
+         （2026-12-29実物確認）。期間は公式値のみで構成し、学事予定表に
+         記載の無い個別の休講日は推測で入れない。 */
       var CAL_SPECIAL = {"2026-04-13": ["class", "前期授業開始"], "2026-07-29": ["class", "前期授業終了"], "2026-09-11": ["class", "後期授業開始"], "2027-01-18": ["class", "後期授業終了"]}; /* 大妻 2026年度学年暦 (前期4/13-7/29, 後期9/11-1/18)。祝日授業日等の詳細は未確認のため最小限のみ */
       function classify(ds, dow){
         var sp = CAL_SPECIAL[ds];
         if (sp) return sp;
-        if (ds>="2026-08-04" && ds<="2026-09-17") return ["break","夏期休暇"];
-        if (ds>="2026-12-23" && ds<="2027-01-03") return ["break","冬期休暇"];
-        if (ds>="2026-07-28" && ds<="2026-08-03") return ["exam","前期試験期間（7/28–8/3）"];
-        if (ds>="2027-01-25" && ds<="2027-01-29") return ["exam","後期試験期間（1/25–29）"];
+        if (ds>="2026-08-06" && ds<="2026-09-10") return ["break","夏季休業（8/6–9/10）"];
+        if (ds>="2026-12-24" && ds<="2027-01-06") return ["break","冬季休業（12/24–1/6）"];
+        if (ds>="2026-07-30" && ds<="2026-08-05") return ["exam","前期補講・試験期間（7/30–8/5）"];
+        if (ds>="2027-01-19" && ds<="2027-01-25") return ["exam","後期補講・試験期間（1/19–25）"];
+        if (ds==="2027-01-16" || ds==="2027-01-17") return ["exam","大学入学共通テスト（1/16–17）"];
         if (dow===0 || dow===6) return ["off","休講日（週末）"];
-        if ((ds>="2026-04-08" && ds<="2026-07-23") || (ds>="2026-09-18" && ds<="2026-12-22") || (ds>="2027-01-04" && ds<="2027-01-22")) return ["class","授業日"];
+        if ((ds>="2026-04-13" && ds<="2026-07-29") || (ds>="2026-09-11" && ds<="2027-01-18")) return ["class","授業日"];
         return ["off","授業期間外"];
       }
       function renderCal(){
@@ -12261,24 +12378,28 @@ function __splitGrading(rows){
          合計は必ず curCreditsTotal()（配置済み科目の単位合計）と一致させる。
          （OTSUMA: fac が空の科目は termCat で他学部・他学科に寄る。区分の正確な
          判定には科目区分 cat の対応表の整備が必要で、現状は合計表示が主。） */
-      /* OTSUMA 学科別の卒業要件（2025年度以降入学者、公式「卒業要件・学位」
-         ＋内訳PDFで確認、master2で130→124に修正）:
-         合計124 = 全学共通30（知のかけはし8/女性の生きる力1/キリスト教学4/
-         第一外国語10/第二外国語3/AI・DS4）+ 自学科60（情報数理のみ68）
-         + 他学科10 + 自由選択24（情報数理のみ16）。
-         t=合計 c=全学共通 m=自学科 o=他学科 f=自由選択。
-         大学院の修了要件は未確認のため t=null（ゲージを出さない）。
-         2024年度以前入学者の要件は未確認（入学年度別切替はしない）。 */
-      var DEPT_REQ = {"現代教養学部 人文学科": {"t": 124, "c": 30, "m": 60, "o": 10, "f": 24}, "現代教養学部 国際社会学科": {"t": 124, "c": 30, "m": 60, "o": 10, "f": 24}, "現代教養学部 経済経営学科": {"t": 124, "c": 30, "m": 60, "o": 10, "f": 24}, "現代教養学部 心理学科": {"t": 124, "c": 30, "m": 60, "o": 10, "f": 24}, "現代教養学部 社会コミュニケーション学科": {"t": 124, "c": 30, "m": 60, "o": 10, "f": 24}, "現代教養学部 情報数理科学科": {"t": 124, "c": 30, "m": 68, "o": 10, "f": 16}, "人間科学研究科 人間文化科学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "人間科学研究科 人間社会科学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "理学研究科 数学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}};
+/* OTSUMA 学科別の卒業要件（大妻女子大学学則第7条、公式「学生生活
+         ガイド2026」掲載の表で座標レベルまで照合して確認。短期大学部は
+         短期大学部学則第7条）:
+         t=合計（最低修得単位） c=全学共通科目 m=専門教育科目
+         o=他学科 f=自由選択科目。
+         大妻の学則に「他学科」枠は無く、自由選択は「全学共通・専門の
+         所定単位数を超えて修得した科目」と定義されるため、自由選択の
+         明示単位がある学科だけ o=0/f=明示値とし、他は o/f=null
+         （合算行を出さない）。
+         人間関係学部は2026年度学則の表に無く（在学生のみ）、大学院の
+         修了要件も公式内訳を確認できないため全て null（ゲージを出さない）。
+         推測の数字は入れない。 */
+      var DEPT_REQ = {"家政学部 被服学科": {"t": 124, "c": 34, "m": 90, "o": null, "f": null}, "家政学部 食物学科 食物学専攻": {"t": 124, "c": 28, "m": 96, "o": null, "f": null}, "家政学部 食物学科 管理栄養士専攻": {"t": 136, "c": 28, "m": 108, "o": null, "f": null}, "家政学部 児童学科 児童学専攻": {"t": 142, "c": 28, "m": 114, "o": null, "f": null}, "家政学部 児童学科 児童教育専攻": {"t": 149, "c": 11, "m": 129, "o": 0, "f": 9}, "家政学部 ライフデザイン学科": {"t": 124, "c": 34, "m": 90, "o": null, "f": null}, "文学部 日本文学科": {"t": 125, "c": 37, "m": 88, "o": null, "f": null}, "文学部 英語英文学科": {"t": 125, "c": 33, "m": 84, "o": 0, "f": 8}, "文学部 コミュニケーション文化学科": {"t": 127, "c": 37, "m": 90, "o": null, "f": null}, "社会情報学部 社会情報学科 社会生活情報学専攻": {"t": 124, "c": 30, "m": 82, "o": 0, "f": 12}, "社会情報学部 社会情報学科 環境情報学専攻": {"t": 124, "c": 24, "m": 90, "o": 0, "f": 10}, "社会情報学部 社会情報学科 情報デザイン専攻": {"t": 124, "c": 30, "m": 80, "o": 0, "f": 14}, "比較文化学部 比較文化学科": {"t": 126, "c": 38, "m": 88, "o": null, "f": null}, "データサイエンス学部 データサイエンス学科": {"t": 124, "c": 30, "m": 94, "o": null, "f": null}, "人間共生学部 社会学科": {"t": 126, "c": 32, "m": 94, "o": null, "f": null}, "人間共生学部 心理学科": {"t": 126, "c": 36, "m": 90, "o": null, "f": null}, "人間共生学部 福祉学科": {"t": 126, "c": 26, "m": 100, "o": null, "f": null}, "人間共生学部 共生デザイン学科": {"t": 126, "c": 30, "m": 96, "o": null, "f": null}, "人間関係学部 人間関係学科 社会学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "人間関係学部 人間関係学科 社会・臨床心理学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "人間関係学部 人間福祉学科": {"t": null, "c": null, "m": null, "o": null, "f": null}, "短期大学部 家政科 家政総合コース": {"t": 64, "c": 18, "m": 46, "o": null, "f": null}, "短期大学部 家政科 食と栄養コース": {"t": 67, "c": 13, "m": 54, "o": null, "f": null}, "人間文化研究科 現代社会研究専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "人間文化研究科 言語文化学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "人間文化研究科 人間生活科学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}, "人間文化研究科 臨床心理学専攻": {"t": null, "c": null, "m": null, "o": null, "f": null}};
       function reqForProfile(){
         var k = ((profile && profile.faculty) || "") + " " + ((profile && profile.dept) || "");
-        return DEPT_REQ[k] || { t:124, c:30, m:60, o:10, f:24 };
+        return DEPT_REQ[k] || { t:null, c:null, m:null, o:null, f:null };
       }
-      /* 全学共通30単位のうち科目区分（cat）で判定できる区分。
-         知のかけはし科目（8単位）は cat に対応区分が無く判定できないため
-         ここに入れない（推測で数えない。表示側で「判定不可」と明記）。 */
-      var COMMON_CATS = { "女性の生きる力科目":1, "キリスト教学科目":4,
-        "第一外国語科目":10, "第二外国語科目":3, "AI・データサイエンス科目":4 };
+/* 全学共通の内訳（科目区分ごとの所定単位）は、大妻の学則では学科ごとに
+         全学共通科目の総枠のみが定められ、区分別の内訳は公式に確認できない。
+         科目データ側にも全学共通の区分情報が無いため、区分別の判定はしない
+         （推測で数えない）。 */
+      var COMMON_CATS = {};
       function termCat(c){
         if (c.fac === "全学共通" || COMMON_CATS[c.cat]) return { key:"common", label:"全学共通" };
         var pf = profile || {};
@@ -12606,10 +12727,10 @@ function __splitGrading(rows){
           '<div class="ga-mrow"><span class="ga-mname">自学科</span><span class="ga-mbar"><i style="width:' + gaPct(majorGot, req.m || req.t) + '%;background:var(--cat-major)"></i></span><span class="ga-mval">' + (req.m ? majorGot + ' / ' + req.m + ' ・ <b>あと' + majorRemain + '</b>' : majorGot + ' 単位') + '</span></div>' +
           (req.o != null ? '<div class="ga-mrow"><span class="ga-mname">他学科・自由選択</span><span class="ga-mbar"><i style="width:' + gaPct(otherGot, (req.o + req.f) || req.t) + '%;background:var(--cat-other)"></i></span><span class="ga-mval">' + otherGot + ' / ' + (req.o + req.f) + ' ・ <b>あと' + Math.max(0, (req.o + req.f) - otherGot) + '</b></span></div>' : '') +
           '</div>' +
-          (req.c ? '<div class="ga-cats"><div class="ga-cats-h">全学共通の内訳（判定できる区分のみ）</div>' +
+          (req.c && Object.keys(COMMON_CATS).length ? '<div class="ga-cats"><div class="ga-cats-h">全学共通の内訳（判定できる区分のみ）</div>' +
             Object.keys(COMMON_CATS).map(function(k){ var v = subGot[k] || 0; return '<div class="ga-mrow ga-sub"><span class="ga-mname">' + k.replace(/科目$/, '') + '</span><span class="ga-mbar"><i style="width:' + gaPct(v, COMMON_CATS[k]) + '%;background:var(--cat-common)"></i></span><span class="ga-mval">' + v + ' / ' + COMMON_CATS[k] + ' ・ <b>あと' + Math.max(0, COMMON_CATS[k] - v) + '</b></span></div>'; }).join('') +
-            '<div class="ga-mrow ga-sub"><span class="ga-mname">知のかけはし</span><span class="ga-mbar ga-nobar"></span><span class="ga-mval">8単位（科目区分で判定不可）</span></div></div>' : '') +
-          catRowsHtml + '<div class="ga-other"><i class="gc-dot dot-other"></i>他学科（' + (req.o || 0) + '単位）と自由選択（' + (req.f || 0) + '単位）は区分を判定できないため合算表示</div>' +
+            '</div>' : '') +
+          catRowsHtml + (req.o != null ? '<div class="ga-other"><i class="gc-dot dot-other"></i>他学科（' + (req.o || 0) + '単位）と自由選択（' + (req.f || 0) + '単位）は区分を判定できないため合算表示</div>' : '<div class="ga-other"><i class="gc-dot dot-other"></i>自由選択科目は、全学共通科目・専門教育科目の所定単位数を超えて修得した科目です（学則第7条）</div>') +
           '</div>';
         var recYear = (reviewMeta && reviewMeta.year >= 1 && reviewMeta.year <= 4) ? reviewMeta.year : yr;
         function yearRow(y){
@@ -12661,14 +12782,14 @@ function __splitGrading(rows){
         } else {
           for (var yi = 1; yi <= 4; yi++) yearsHtml += yearRow(yi);
         }
-        if (!req.t) barHtml = segHtml + '<div class="ga-card"><p class="src-note" style="margin:0">大学院の修了要件は未確認のため、単位ゲージは表示しません。取得済み・今学期の単位数は下の学年行で確認できます。</p></div>';
+        if (!req.t) barHtml = segHtml + '<div class="ga-card"><p class="src-note" style="margin:0">この所属の卒業・修了要件は未確認のため、単位ゲージは表示しません。取得済み・今学期の単位数は下の学年行で確認できます。</p></div>';
         document.getElementById("twin-bars").innerHTML = barHtml + yearsHtml;
         document.querySelectorAll("#twin-bars [data-cmode]").forEach(function(b){ b.addEventListener("click", function(){ var m = b.getAttribute("data-cmode"); if (creditsMode !== m){ creditsMode = m; renderTwin(); } }); });
         var gnEl = document.querySelector("#sheet-credits .ga-note");
-        if (gnEl) gnEl.textContent = !req.t ? ((profile.faculty && profile.dept) ? profile.faculty + " " + profile.dept + "（修了要件は未確認）" : "修了要件は未確認") : ((profile.faculty && profile.dept) ? profile.faculty + " " + profile.dept + "の卒業要件 " + req.t + "単位（2025年度以降入学者・公式内訳）" : "卒業要件 " + req.t + "単位（2025年度以降入学者・公式内訳）");
+        if (gnEl) gnEl.textContent = !req.t ? ((profile.faculty && profile.dept) ? profile.faculty + " " + profile.dept + "（卒業・修了要件は未確認）" : "卒業・修了要件は未確認") : ((profile.faculty && profile.dept) ? profile.faculty + " " + profile.dept + "の卒業要件 " + req.t + "単位（学則第7条・公式）" : "卒業要件 " + req.t + "単位（学則第7条・公式）");
         var remain = req.t ? req.t - dispTotal : 0;
         var msg;
-        if (!req.t) msg = "大学院の修了要件は未確認です。公式案内で確認してください。";
+        if (!req.t) msg = "この所属の卒業・修了要件は未確認です。公式案内で確認してください。";
         else
         if (creditsMode === "now") msg = (remain <= 0) ? "取得済みだけで " + req.t + "単位に到達しています（卒業要件の総数）。区分ごとの不足は別途確認が必要です。" : "あと " + remain + "単位（今学期の登録分は含みません）。";
         else if (remain <= 0) msg = "取得済みと今学期で " + req.t + "単位に到達します（卒業要件の総数）。区分ごとの不足は別途確認が必要です。";
@@ -16505,130 +16626,118 @@ function __splitGrading(rows){
       });
       var SOUDAN_ITEMS = [
   {
-    "dkey": "gakumu",
-    "desk": "学務課",
-    "place": "2号館1階",
-    "tel": "03-5382-6279",
-    "how": "授業（時間割・教室・履修登録）、試験、単位認定、成績、休学・復学・退学、転学科、卒業、証明書、教職課程などの手続きはこちら。",
-    "url": "https://www.otsuma.ac.jp/main/students/guideline.html",
-    "link": "履修の手引を見る",
-    "sub": "https://office2.bb.otsuma.ac.jp/syllabus.html",
-    "subLink": "シラバスを見る"
+    "dkey": "kyomu",
+    "desk": "教育支援センター（教育支援グループ）",
+    "place": "千代田キャンパス／多摩は教育支援・学事グループ（4号館1階）",
+    "tel": "03-5275-6061",
+    "how": "授業（時間割・教室・履修登録）、試験、単位認定、成績、転部・転科、卒業・修了の手続きはこちら。免許・資格や教職課程のことは資格支援・学事グループ（03-5275-6319）です。",
+    "url": "https://unipa.otsuma.ac.jp/",
+    "link": "UNIPAを開く",
+    "sub": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "subLink": "学生生活ガイド2026（公式）を見る"
   },
   {
-    "dkey": "gakumu",
-    "desk": "学務課（証明書係）",
-    "place": "2号館1階",
-    "tel": "03-5382-6279",
-    "how": "休学・復学・退学、証明書の発行はこちら。証明書自動発行機は2号館1階ロビー（9:00～17:00）。証明書係は 03-5382-6906。学費の相談は経理課（1号館2階、03-5382-6149）です。",
-    "url": "https://www.otsuma.ac.jp/main/students/certificate/index.html",
-    "link": "証明書の案内を見る",
-    "sub": "https://www.otsuma.ac.jp/main/students/guideline.html",
-    "subLink": "履修の手引を見る"
+    "dkey": "gakusei",
+    "desk": "学生支援センター（学生支援グループ）",
+    "place": "千代田 本館E棟1階／多摩 学生・就職支援グループ（4号館1階）",
+    "tel": "03-5275-6071",
+    "how": "休学・復学・退学、住所変更、学生証、各種証明書の発行はこちら。証明書自動発行機（パピルスメイト）は千代田 本館F棟1階（平日 8:30～17:00・土 8:30～13:10）、多摩は4号館1階事務室内。学費の相談は財務センター財務グループ（03-5275-6031）です。",
+    "url": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "link": "学生生活ガイド2026（公式）を見る"
   },
   {
     "dkey": "iec",
-    "desk": "国際交流センター",
-    "place": "2号館1階",
-    "tel": "03-5382-6460",
-    "how": "留学、外国人留学生、語学研修、ケンブリッジ教養講座、スタディ・ツアーの相談はこちら。メールは iec@list.otsuma.ac.jp。セブ島留学の相談は下の「留学生のミカタ」もご利用いただけます。",
-    "url": "https://www.otsuma.ac.jp/main/campuslife/international-center.html",
-    "link": "国際交流センターのページを見る",
-    "extra": {
-      "dkey": "mikata",
-      "desk": "留学生のミカタ",
-      "place": "オンライン（LINE・Zoom）",
-      "how": "フィリピン・セブ島専門の留学エージェント（学外サービス）。お客様からの手数料は0円で、1週間から留学できます。学校選び・費用の相談と見積もりは無料です",
-      "url": "https://ryugakuseinomikata.com/",
-      "link": "留学生のミカタの公式サイトを開く",
-      "sub": "https://lin.ee/qZWPiWD",
-      "subLink": "公式LINEで無料相談する"
-    }
+    "desk": "学生支援センター（国際交流支援グループ）",
+    "place": "千代田 本館E棟2階",
+    "tel": "03-5275-6310",
+    "how": "留学・海外研修、外国人留学生の相談はこちら。英語学習のサポートは英語教育研究所（千代田 A棟3階／多摩 4号館4階）でも受けられます。",
+    "url": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "link": "学生生活ガイド2026（公式）を見る"
   },
   {
     "dkey": "gakusei",
-    "desk": "学生生活課（奨学金窓口）",
-    "place": "2号館1階",
-    "tel": "03-5382-6921",
-    "how": "奨学金の相談・手続きはこちら（奨学金係 03-5382-6136）。サークル（学友会公認：文化系36・体育系19）の手続きも学生生活課です。寮（桜寮・楓寮、キャンパス内）の問い合わせは学生生活課 03-5382-6920。",
-    "url": "https://www.otsuma.ac.jp/main/admissions/tuition-scholarship/list/index.html",
-    "link": "奨学金の案内を見る",
-    "sub": "https://www.otsuma.ac.jp/main/campuslife/dormitory.html",
-    "subLink": "住まい（寮）の案内を見る"
+    "desk": "学生支援センター（学生支援グループ）",
+    "place": "千代田 本館E棟1階／多摩 学生・就職支援グループ（4号館1階）",
+    "tel": "03-5275-6071",
+    "how": "奨学金、課外活動（サークル）、住居・一人暮らし、アルバイト、落とし物の相談はこちら。",
+    "url": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "link": "学生生活ガイド2026（公式）を見る"
   },
   {
     "dkey": "career",
-    "desk": "キャリア・センター",
-    "place": "2号館2階",
-    "tel": "03-5382-6275",
-    "how": "就職・進路の相談はこちら。メールは job@gr.otsuma.ac.jp。",
-    "url": "https://www.otsuma.ac.jp/main/career/index.html",
-    "link": "キャリア・センターのページを見る"
+    "desk": "就職支援センター（就職・キャリア支援グループ）",
+    "place": "千代田 本館E棟1階／多摩 学生・就職支援グループ（4号館1階）",
+    "tel": "03-5275-6081",
+    "how": "就職・進路の相談はこちら。メールは job@ml.otsuma.ac.jp。求人情報は求人検索NAVIから確認できます。",
+    "url": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "link": "学生生活ガイド2026（公式）を見る"
   },
   {
     "dkey": "hoken",
-    "desk": "保健室",
-    "place": "本館1階",
-    "tel": "03-5382-6287",
-    "how": "健康診断、応急処置、健康相談、医師による健康相談（内科・精神保健・婦人科）はこちら。",
-    "url": "https://www.otsuma.ac.jp/main/campuslife/support/healthcare.html",
-    "link": "保健室のページを見る"
+    "desk": "健康センター",
+    "place": "千代田 大学校舎C棟1階／多摩 2号館1階",
+    "tel": "03-5275-6078",
+    "how": "健康診断、応急処置、健康相談はこちら。多摩キャンパスは 042-339-0275。メールは千代田 ss.chiyoda@ml.otsuma.ac.jp、多摩 ss.tama@ml.otsuma.ac.jp。",
+    "url": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "link": "学生生活ガイド2026（公式）を見る"
   },
   {
     "dkey": "soudan",
-    "desk": "学生相談室",
-    "place": "18号館1階受付",
-    "tel": "03-5382-6389",
-    "how": "臨床心理士・公認心理師のカウンセラーが対応します。相談内容は秘密が守られます。",
-    "url": "https://www.otsuma.ac.jp/main/campuslife/support/consultation.html",
-    "link": "学生相談室のページを見る",
-    "sub": "https://www.otsuma.ac.jp/main/campuslife/support/healthhotline.html",
-    "subLink": "OTSUMAこころとからだのほっとライン24（24時間・年中無休・無料）"
+    "desk": "学生相談センター",
+    "place": "千代田 大学校舎C棟1階／多摩 2号館1階",
+    "tel": "03-5275-6173",
+    "how": "臨床心理士・公認心理師のカウンセラーが対応します。相談内容の秘密は守られます。多摩キャンパスは 042-372-9979。千代田の談話室（10:00～16:30）も利用できます。",
+    "url": "https://www.gakuseisoudan.otsuma.ac.jp/",
+    "link": "学生相談センターのサイトを見る"
   },
   {
     "dkey": "shogai",
-    "desk": "学生生活課（障がい学生支援）",
-    "place": "2号館1階",
-    "how": "障がいのある学生の修学上の配慮の相談はこちら。予約優先で、面談予約のみ受け付けています。電話・メールでの相談はしておらず、オンライン相談はメール（gakusapo@list.otsuma.ac.jp）で問い合わせてください。",
-    "url": "https://www.otsuma.ac.jp/main/campuslife/support/special-needs.html",
-    "link": "障がい学生支援のページを見る"
+    "desk": "障害学生修学支援室（学生相談センター）",
+    "place": "千代田 大学校舎C棟1階183室／多摩 2号館1階",
+    "tel": "03-5275-6173",
+    "how": "障害や病気による修学上の配慮の相談はこちら。多摩キャンパスは 042-372-9979。平日 10:00～17:00（土日祝は閉室）。",
+    "url": "https://www.gakuseisoudan.otsuma.ac.jp/",
+    "link": "学生相談センターのサイトを見る"
   },
   {
     "dkey": "harass",
-    "desk": "ハラスメント相談室",
-    "place": "ライシャワー館",
-    "how": "相談は第2火曜日・第4金曜日 10:30～14:30。予約はメール（harassmenthelp@list.otsuma.ac.jp）へ。受付窓口：学生生活課（2号館1階）03-5382-6274、保健室 03-5382-6287、学生相談室（18号館）03-5382-6389、人事課（1号館2階）03-5382-6296。",
-    "url": "https://www.otsuma.ac.jp/main/campuslife/safety/harassment-advice.html",
-    "link": "ハラスメント相談室のページを見る"
+    "desk": "ハラスメント相談窓口",
+    "place": "学生相談センター／学外窓口（日本ハラスメント協会）",
+    "tel": "03-5275-6173",
+    "how": "ハラスメントの相談窓口は学生相談センターと学外窓口（日本ハラスメント協会）です。学内ハラスメント相談員にも相談できます。相談は秘密厳守で対応します。",
+    "url": "https://www.gakuseisoudan.otsuma.ac.jp/",
+    "link": "学生相談センターのサイトを見る"
   },
   {
     "dkey": "gakusei",
-    "desk": "学生生活課（学生総合窓口）",
-    "place": "2号館1階",
-    "tel": "03-5382-6920",
-    "how": "どこに聞けばいいか分からないときは、まずこちらへ。メールは students@list.otsuma.ac.jp。",
-    "url": "https://www.otsuma.ac.jp/main/contact/",
-    "link": "事務局の連絡先一覧を見る"
+    "desk": "学生支援センター（学生支援グループ）",
+    "place": "千代田 本館E棟1階／多摩 学生・就職支援グループ（4号館1階）",
+    "tel": "03-5275-6071",
+    "how": "どこに聞けばいいか分からないときは、まずこちらへ。メールは千代田 c-gakusei@ml.otsuma.ac.jp。大学の代表電話（番号案内）は 03-5275-6000 です。",
+    "url": "https://www.otsuma.ac.jp/wp-content/themes/renew-otsuma/assets/files/campuslife/life_supports/guidance/guide-studentlife_2026.pdf",
+    "link": "学生生活ガイド2026（公式）を見る"
   }
 ];
-      var SOUDAN_DESKS = { gakumu: { hours:"月～金 9:00～11:25、12:25～17:00", ranges:[[540,685],[745,1020]], mid:[685,745,"お昼休み"] },
-        iec: { hours:"月～金 9:00～11:25、12:25～17:00", ranges:[[540,685],[745,1020]], mid:[685,745,"お昼休み"] },
-        gakusei: { hours:"月～金 9:00～11:25、12:25～17:00", ranges:[[540,685],[745,1020]], mid:[685,745,"お昼休み"] },
-        career: { hours:"月～金 9:00～11:25、12:25～17:00", ranges:[[540,685],[745,1020]], mid:[685,745,"お昼休み"] },
-        hoken: { hours:"月～金 9:00～18:05", ranges:[[540,1085]] },
+      var SOUDAN_DESKS = { kyomu: { hours:"千代田 月～金 8:30～16:40・土 8:30～13:10／多摩 月～金 8:50～17:00・土 8:50～13:30", ranges:[[510,1000]], sat:[[510,790]] },
+        shikaku: { hours:"千代田 月～金 8:30～16:40・土 8:30～13:10", ranges:[[510,1000]], sat:[[510,790]] },
+        gakusei: { hours:"千代田 月～金 8:30～16:40・土 8:30～13:10／多摩 月～金 8:50～17:00・土 8:50～13:30", ranges:[[510,1000]], sat:[[510,790]] },
+        career: { hours:"千代田 月～金 8:30～16:40・土 8:30～13:10／多摩 月～金 8:50～17:00・土 8:50～13:30", ranges:[[510,1000]], sat:[[510,790]] },
+        iec: { hours:"千代田 月～金 8:30～16:40・土 8:30～13:10", ranges:[[510,1000]], sat:[[510,790]] },
+        hoken: { hours:"千代田 月～金 8:30～18:00・土 8:30～17:30／多摩 月～金 8:50～17:50・土 8:50～14:50", ranges:[[510,1080]], sat:[[510,1050]] },
         soudan: { hours:"月～金 10:00～17:00", ranges:[[600,1020]] },
-        shogai: { hours:"月～金 9:00～17:00（11:25～12:25を除く）", ranges:[[540,685],[745,1020]], mid:[685,745,"お昼休み"] },
-        harass: { hours:"第2火曜・第4金曜 10:30～14:30", ranges:null, neutral:"第2火曜・第4金曜" },
-        mikata: { hours:"対応 8:00〜24:00", ranges:null, neutral:"オンライン" } };
+        shogai: { hours:"月～金 10:00～17:00", ranges:[[600,1020]] },
+        harass: { hours:"学生相談センターの開室時間に準じます", ranges:null, neutral:"窓口：学生相談センター" } };;
       function soudanStatus(key){
         var d = SOUDAN_DESKS[key]; if (!d) return null;
-        if (!d.ranges) return { cls:"closed", text:d.neutral || "" };
+        if (!d.ranges && !d.sat) return { cls:"closed", text:d.neutral || "" };
         var now = new Date(); var day = now.getDay();
-        if (day === 0 || day === 6) return { cls:"closed", text:"土日はお休み" };
+        if (day === 0) return { cls:"closed", text:"日曜はお休み" };
+        var ranges = (day === 6) ? d.sat : d.ranges;
+        if (!ranges) return { cls:"closed", text:"土曜はお休み" };
         var t = now.getHours() * 60 + now.getMinutes();
-        if (d.mid && t >= d.mid[0] && t < d.mid[1]) return { cls:"mid", text:d.mid[2] };
-        for (var i = 0; i < d.ranges.length; i++){ if (t >= d.ranges[i][0] && t < d.ranges[i][1]) return { cls:"open", text:"受付中" }; }
-        for (var j = 0; j < d.ranges.length; j++){ if (t < d.ranges[j][0]){ var hh = Math.floor(d.ranges[j][0] / 60), mm = d.ranges[j][0] % 60; return { cls:"mid", text:"次は" + hh + ":" + (mm < 10 ? "0" : "") + mm + "から" }; } }
+        if (day !== 6 && d.mid && t >= d.mid[0] && t < d.mid[1]) return { cls:"mid", text:d.mid[2] };
+        for (var i = 0; i < ranges.length; i++){ if (t >= ranges[i][0] && t < ranges[i][1]) return { cls:"open", text:"受付中" }; }
+        for (var j = 0; j < ranges.length; j++){ if (t < ranges[j][0]){ var hh = Math.floor(ranges[j][0] / 60), mm = ranges[j][0] % 60; return { cls:"mid", text:"次は" + hh + ":" + (mm < 10 ? "0" : "") + mm + "から" }; } }
         return { cls:"closed", text:"本日は終了" };
       }
       function soudanBadgeHTML(key){
@@ -17027,8 +17136,8 @@ function __splitGrading(rows){
         if (bm){ bm.classList.toggle("on", mejiro); bm.setAttribute("aria-pressed", mejiro ? "true" : "false"); }
       }
       var calMejiroBtn = document.getElementById("cal-mejiro"); if (calMejiroBtn) calMejiroBtn.addEventListener("click", function(){ setCalCampus(true); });
-      var calZenpukujiBtn = document.getElementById("cal-yotsuya");
-      if (calZenpukujiBtn) calZenpukujiBtn.addEventListener("click", function(){ setCalCampus(false); });
+      var calYotsuyaBtn = document.getElementById("cal-yotsuya");
+      if (calYotsuyaBtn) calYotsuyaBtn.addEventListener("click", function(){ setCalCampus(false); });
       document.getElementById("syl-q").addEventListener("input", function(){ debounceSearch("syl", renderSyl, 140); });
       var addQ = document.getElementById("add-q");
       if (addQ) addQ.addEventListener("input", function(){ debounceSearch("add", renderAddList, 140); });
@@ -18969,7 +19078,7 @@ function __splitGrading(rows){
           '<input class="adm-input" id="adad-link" type="url" placeholder="リンクURL（任意。画像タップで開きます）">' +
 '<div style="margin-top:14px"><div class="adm-sec-t">配信セグメント（任意）</div>' +
           '<p class="adm-note">選んだ条件に当てはまるユーザーにだけ表示されます。何も選ばなければ全員に配信されます。</p>' +
-          '<div class="adm-m" style="margin:8px 0 4px">学部</div><div class="adad-chips" id="adad-seg-fac"><button type="button" class="adad-chip" data-seg="fac" data-val="現代教養学部">現代教養学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="人間科学研究科">人間科学研究科</button><button type="button" class="adad-chip" data-seg="fac" data-val="理学研究科">理学研究科</button>' +
+          '<div class="adm-m" style="margin:8px 0 4px">学部</div><div class="adad-chips" id="adad-seg-fac"><button type="button" class="adad-chip" data-seg="fac" data-val="家政学部">家政学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="文学部">文学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="社会情報学部">社会情報学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="比較文化学部">比較文化学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="データサイエンス学部">データサイエンス学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="人間共生学部">人間共生学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="人間関係学部">人間関係学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="短期大学部">短期大学部</button><button type="button" class="adad-chip" data-seg="fac" data-val="人間文化研究科">人間文化研究科</button>' +
           '<div class="adm-m" style="margin:8px 0 4px">学年</div><div class="adad-chips" id="adad-seg-grade"><button type="button" class="adad-chip" data-seg="grade" data-val="1">1年</button><button type="button" class="adad-chip" data-seg="grade" data-val="2">2年</button><button type="button" class="adad-chip" data-seg="grade" data-val="3">3年</button><button type="button" class="adad-chip" data-seg="grade" data-val="4">4年</button><button type="button" class="adad-chip" data-seg="grade" data-val="5">5年以上</button></div>' +
           '</div>' +
                     '<div class="adm-acts"><button type="button" class="adm-btn" id="adad-publish">配信する</button></div>' +
@@ -20689,7 +20798,7 @@ html, body{ overflow-x:hidden !important; }
       import { getAuth, initializeAuth, browserLocalPersistence, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithCredential, signOut, onAuthStateChanged, reauthenticateWithPopup, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
       import { initializeFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, serverTimestamp, collection, query, where, orderBy, startAt, endAt, limit, getDocs, getCountFromServer, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      /* Firebase: 東京女子専用プロジェクト otsuma-no-mikata
+      /* Firebase: 大妻女子大学専用プロジェクト otsuma-no-mikata
          （master3で上智流用から差し替え。Analytics OFF のため measurementId なし） */
       const firebaseConfig = {
         apiKey: "AIzaSyCBEwHaui97B-_pTI965ky81SqPsX_P1kE",
@@ -23389,21 +23498,15 @@ const loginBtn = el("btn-google-login");
 <script id="cat-data-js">
 window.__catData = {};
 window.__catReq = {};
-/* ----- 東京女子の区分 (master6, 2026-12-14) -----
-   シラバスデータ (courses-light) には必修/選択のフィールドが無い
-   ため、上智の区分 (必修/選択必修/選択/自由/履修不可) は使わない。
-   区分は各科目の cat (シラバスの分類文字列) から次の4つに振り分ける:
-     common 全学共通 … 第一外国語科目/第二外国語科目/外国語科目/
-       外国語/キリスト教学科目/AI・データサイエンス科目/女性の
-       生きる力科目/総合教養科目/挑戦する知性科目/情報処理科目
-     major 学科・専攻 … 学科・専攻名の cat (【課程】表記含む)
-     cert 教職・資格 … 教職課程科目/学芸員課程科目
-     grad 大学院 … 研究科・博士後期課程の cat
-   cat が空の科目 (250件/7.1%) は区分なし: バッジを出さず、区分
-   チップでは「すべて」でのみ表示される。 */
-var OTSUMA_CAT_COMMON = ["第一外国語科目", "第二外国語科目", "外国語科目", "外国語", "キリスト教学科目", "AI・データサイエンス科目", "女性の生きる力科目", "総合教養科目", "挑戦する知性科目", "情報処理科目"];
-var OTSUMA_CAT_CERT = ["教職課程科目", "学芸員課程科目"];
-var OTSUMA_CAT_GRAD = ["人間科学研究科人間文化科学専攻", "人間科学研究科人間社会科学専攻", "理学研究科数学専攻", "博士後期課程数理科学専攻"];
+/* ----- 大妻の区分 -----
+   科目データ（courses-light）の cat は「学部 学科（専攻）」形式の
+   開講区分文字列で、全学共通・教職のような区分文字列は大妻のデータ
+   には存在しない。判定できるのは大学院（人間文化研究科）のみで、
+   それ以外は一律「学科・専攻」に振り分ける（推測で共通・教職に
+   振らない）。 */
+var OTSUMA_CAT_COMMON = [];
+var OTSUMA_CAT_CERT = [];
+var OTSUMA_CAT_GRAD = ["大学院 人間文化研究科 修士課程 現代社会研究専攻", "大学院 人間文化研究科 修士課程 言語文化学専攻", "大学院 人間文化研究科 修士課程 人間生活科学専攻", "大学院 人間文化研究科 修士課程 臨床心理学専攻", "大学院 人間文化研究科 博士後期課程 人間生活科学専攻", "大学院 人間文化研究科 博士後期課程 言語文化学専攻"];
 window.__courseCat = function(c){
   if (!c) return null;
   var cat = c.cat || "";

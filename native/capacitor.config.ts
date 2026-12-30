@@ -9,11 +9,11 @@ const config: CapacitorConfig = {
   appId: 'com.otsuma.mikata',
   appName: '大妻生のミカタ',
   webDir: 'www',
-  // WebView background = Otsuma splash deep colour (#450c16, the same
+  // WebView background = Otsuma splash deep colour (#9B131A, the same
   // colour the web critical-bg uses); without this the default background
   // flashes between the launch illustration and first web paint.
   // Theme colour (provisional, inherited from the web build): #9B1B30.
-  backgroundColor: '#450c16',
+  backgroundColor: '#9B131A',
   plugins: {
     // Splash hold: keep the native launch illustration up until the web
     // splash releases it (SplashScreen.hide in the web layer).
@@ -22,7 +22,7 @@ const config: CapacitorConfig = {
     // Sophia round47 form.
     SplashScreen: {
       launchAutoHide: false,
-      backgroundColor: '#450c16',
+      backgroundColor: '#9B131A',
       showSpinner: false,
     },
     // Native sign-in: the plugin only fetches the provider credential
