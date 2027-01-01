@@ -4084,6 +4084,19 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
        する（boot-gate が解除する。上限はスプラッシュ側3800ms）。
        スナップショットが描けた場合は下で解除する。 */
     window.__ttBootHold = true;
+    /* 起動高速化（2026-12-21 round76、上智から移植 2026-12-31）：スナップ
+       ショットが使えない起動でも、このアカウントの端末内 fullstate
+       （配置＋配置レコード）が完全なら、本編の初回描画（端末内状態からの
+       描画）はスナップショットと同等に信頼できる。boot-gate がその描画を
+       確認した時点でスプラッシュを解除するための旗。uid マーカーが無い
+       （ゲスト）場合は立てない。 */
+    try {
+      var __fsBoot = JSON.parse(localStorage.getItem("mikata-fullstate-v1::" + uid) || "null");
+      if (__fsBoot && __fsBoot.placed && Object.keys(__fsBoot.placed).length > 0 &&
+          __fsBoot.placedRecs && Object.keys(__fsBoot.placedRecs).length > 0) {
+        window.__ttLocalStateOk = true;
+      }
+    } catch (e) {}
     var raw = localStorage.getItem(key);
     if (!raw) return;
     var snap = JSON.parse(raw);
@@ -4099,11 +4112,13 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
       function p2(n){ return (n < 10 ? "0" : "") + n; }
       return mon.getFullYear() + "-" + p2(mon.getMonth() + 1) + "-" + p2(mon.getDate());
     })();
-    if (!snap.wk || snap.wk !== wkNow) {
-      try { window.__bootDiagSnap = { state: "stale", wk: snap.wk || null, codes: (snap.codes || []).length }; } catch (e) {}
-      try { localStorage.removeItem(key); } catch (e) {}
-      return;
-    }
+    /* 週の判定は版数・完全性の後へ回す（round76、上智から移植
+       2026-12-31）：週だけが古くても、版数（配置・配置順・日付つき
+       変更・学期）が一致していれば時間割の中身は同一なので、週バッジの
+       差し替えは後続の実描画に任せてスナップショットを即時表示する
+       （従来は破棄して約4秒のスプラッシュ保持になっていた＝週替わり
+       月曜の初回起動）。 */
+    var snapWkStale = !snap.wk || snap.wk !== wkNow;
     /* 版数チェック（2026-12-10 step3）：週が合っていても、保存後に
        時間割データ（配置・配置順・日付つき変更・学期）が変わっていれば
        スナップショットは描かずに破棄する。課題など無関係な変更では
@@ -4167,6 +4182,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
       window.__ttBootIncomplete = true;
       return;
     }
+    if (snapWkStale) window.__ttSnapStaleWeek = true;
     window.__ttSnapDv = snap.dv;
     var g = document.getElementById("tt-grid");
     if (!g) return;
@@ -4181,7 +4197,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
     window.__ttBootHold = false;
     window.__ttSnapAt = Date.now();
     if (window.__bootMark) window.__bootMark("snap");
-    try { window.__bootDiagSnap = { state: "applied", wk: snap.wk || null, codes: (snap.codes || []).length }; } catch (e) {}
+    try { window.__bootDiagSnap = { state: snapWkStale ? "applied-stale-week" : "applied", wk: snap.wk || null, codes: (snap.codes || []).length }; } catch (e) {}
     window.__ttSnapUid = uid || "";
     window.__ttSnapCodes = snap.codes || [];
     window.__ttSnapHTML = snap.html;
@@ -4237,6 +4253,10 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
     mo.observe(g, { childList: true });
     var iv = setInterval(function(){
       if (done) return;
+      /* 週遅れスナップショット（round76、上智から移植 2026-12-31）：
+         本編の初回描画（今週の実データ描画）が済んだら、プル完了を
+         待たずにそちらへ渡す。 */
+      if (window.__ttSnapStaleWeek && window.__bootMarks && window.__bootMarks.bootDone) { lift(true); return; }
       if (window.__syncPullDone === true) { lift(true); return; }
       if (window.__fbAccount === null) { lift(true); return; }
       if (window.__fsUid && window.__fsUid !== window.__ttSnapUid) { lift(true); return; }
@@ -19973,6 +19993,7 @@ function __splitGrading(rows){
       function __repArr(dst, src){ dst.length = 0; Array.prototype.push.apply(dst, src); }
       function __repObj(dst, src){ Object.keys(dst).forEach(function(k){ delete dst[k]; }); Object.keys(src).forEach(function(k){ dst[k] = src[k]; }); }
       function __persistRestore(){
+        if (typeof window.__ttBootFsKey === "undefined") { try { window.__ttBootFsKey = __fsKey(); } catch (e) { window.__ttBootFsKey = null; } }
         var d = null;
         try { var raw = localStorage.getItem(__fsKey()); if (raw) d = JSON.parse(raw); } catch (e) {}
         if (!d || d.v !== 1) { __save(); return; }
@@ -20467,6 +20488,57 @@ function __splitGrading(rows){
       })();
     })();
     </script>
+<script id="boot-gate-fix">
+/* 上智 round78 と同配置への移設（2026-12-31）：このブロックを本体
+   スクリプト直後へ移した（従来はモジュールスクリプト等の後ろ）。
+   解除ポーリングの開始を早め、初回描画→スプラッシュ解除の待ちを
+   削る。解除条件・保持条件は一切変更していない。 */
+/* 実機修正（2026-12-11）：従来は boot-pending で時間割ビュー全体を隠して
+   いたため、スプラッシュが消えた後に単色（エンジ）の空白画面が数秒
+   出ていた。ビューは二度と隠さず、確定するまでスプラッシュ（イラスト）
+   を保持する形に変更。保持の上限はスプラッシュ側3800ms、こちらの
+   ポーリング上限は3500ms＋強制解除4000msで、必ず開く。 */
+(function(){
+  var v = document.getElementById('view-tt');
+  function release(){
+    window.__ttBootHold = false;
+    if (v) v.classList.remove('boot-pending');
+    if (window.__splashDone) window.__splashDone();
+    if (window.__splashSettled) window.__splashSettled();
+  }
+  if (!v) { release(); return; }
+  /* 本人の時間割スナップショットが既に出ているときは保持しない */
+  if (window.__ttSnapAt) { release(); return; }
+  var t0 = Date.now();
+  if (window.__ttBootHold && typeof window.__ensureLight === 'function') {
+    try { window.__ensureLight().catch(function(){}); } catch (e) {}
+  }
+  /* 起動高速化（2026-12-21 round76、上智から移植 2026-12-31）：端末内
+     fullstate（uid マーカーのアカウント分）が完全で、本編の初回描画が
+     その科目セルを既に描いているなら、その描画はスナップショットと
+     同等の確度があるとして、プル＋カタログ到着を待たずにスプラッシュを
+     解除する。従来はスナップショットが無い／版数不一致の起動がすべて
+     この経路に落ち、実機で約3.5〜4秒スプラッシュが保持されていた。
+     ゲスト（マーカー無し）では __ttLocalStateOk が立たないため従来
+     どおり。 */
+  function gridDrawn(){
+    try {
+      var g = document.getElementById('tt-grid');
+      return !!(g && g.querySelector('.cell.course'));
+    } catch (e) { return false; }
+  }
+  var iv = setInterval(function() {
+    var ready = window.__ttBootHold
+      ? ((window.__syncPullDone === true && window.__lightMerged) || window.__fbAccount === null || Date.now() - t0 > 3500 || (window.__ttLocalStateOk && window.__ttBootFsKey && window.__ttBootFsKey !== "mikata-fullstate-v1" && gridDrawn()))
+      : (typeof window.__fbAccount !== 'undefined' || Date.now() - t0 > 1200);
+    if (ready){
+      clearInterval(iv);
+      release();
+    }
+  }, 16);
+  setTimeout(function(){ clearInterval(iv); release(); }, 4000);
+})();
+</script>
 <script id="deferred-regplan-bridge">
 /* 起動構造化（2026-12-10 step2）：履修登録プラン本体（旧インライン
    約2.07MB）は deferred-regplan.js へ分離し、初回描画の後に背景で、
@@ -23189,39 +23261,7 @@ const loginBtn = el("btn-google-login");
   }, 300);
 })();
 </script>
-<script id="boot-gate-fix">
-/* 実機修正（2026-12-11）：従来は boot-pending で時間割ビュー全体を隠して
-   いたため、スプラッシュが消えた後に単色（エンジ）の空白画面が数秒
-   出ていた。ビューは二度と隠さず、確定するまでスプラッシュ（イラスト）
-   を保持する形に変更。保持の上限はスプラッシュ側3800ms、こちらの
-   ポーリング上限は3500ms＋強制解除4000msで、必ず開く。 */
-(function(){
-  var v = document.getElementById('view-tt');
-  function release(){
-    window.__ttBootHold = false;
-    if (v) v.classList.remove('boot-pending');
-    if (window.__splashDone) window.__splashDone();
-    if (window.__splashSettled) window.__splashSettled();
-  }
-  if (!v) { release(); return; }
-  /* 本人の時間割スナップショットが既に出ているときは保持しない */
-  if (window.__ttSnapAt) { release(); return; }
-  var t0 = Date.now();
-  if (window.__ttBootHold && typeof window.__ensureLight === 'function') {
-    try { window.__ensureLight().catch(function(){}); } catch (e) {}
-  }
-  var iv = setInterval(function() {
-    var ready = window.__ttBootHold
-      ? ((window.__syncPullDone === true && window.__lightMerged) || window.__fbAccount === null || Date.now() - t0 > 3500)
-      : (typeof window.__fbAccount !== 'undefined' || Date.now() - t0 > 1200);
-    if (ready){
-      clearInterval(iv);
-      release();
-    }
-  }, 16);
-  setTimeout(function(){ clearInterval(iv); release(); }, 4000);
-})();
-</script>
+
 <script id="tt-snap-save">
 /* 起動高速化（2026-12-09）：時間割グリッドが描画されるたびに、その HTML を
    次回起動のスナップショットとして端末内に保存する（アカウント別キー）。
